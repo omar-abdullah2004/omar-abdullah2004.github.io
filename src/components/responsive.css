@@ -1,0 +1,108 @@
+/* Shared layout rules: content reflows instead of being removed at breakpoints. */
+.portfolio{padding-bottom:env(safe-area-inset-bottom);background-size:cover}
+.portfolio .wrap{width:min(1320px,calc(100% - clamp(32px,7vw,112px)))}
+.portfolio :is(.hero-copy,.about-layout>div,.project,.project-content,.skills-grid>div,.experience-list article>div,.cafe-summary-copy){min-width:0}
+.portfolio :is(h1,h2,h3,p,.email-link,.experience-role,.project-steps,.cafe-caption){overflow-wrap:anywhere}
+.portfolio :is(.hero-topline,.hero-bottom,.section-label,.hero-actions,.project-steps,.contact-bottom,.social-links,footer){flex-wrap:wrap}
+.portfolio :is(.hero-topline,.hero-bottom,.section-label){row-gap:12px;line-height:1.5}
+.portfolio .hero-topline>span:last-child,.portfolio .section-label>span:last-child{display:flex}
+.portfolio .hero-topline>span:first-child{flex-wrap:wrap;font-size:clamp(10px,1vw,11px);line-height:1.6}
+.portfolio .hero-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:0;padding-block:clamp(36px,5vw,72px)}
+.portfolio h1{font-size:clamp(44px,6.2vw,92px);letter-spacing:-.045em}
+.portfolio h1 em{letter-spacing:inherit}
+.portfolio h2{font-size:clamp(34px,4.5vw,65px);letter-spacing:-.035em}
+.portfolio h2 em{letter-spacing:inherit}
+.portfolio .hero-actions .text-link{display:inline-flex;min-height:44px}
+.portfolio .hero-art{max-width:520px;margin-inline:auto}
+.portfolio .orbit-tag{right:0}
+.portfolio .hero-bottom{font-size:10px}
+.portfolio .discipline-strip>div{flex-wrap:wrap;justify-content:center;gap:14px 24px}
+.portfolio .discipline-strip span{font-size:clamp(16px,1.7vw,23px)}
+.portfolio .discipline-strip b{display:inline;font-size:18px}
+.portfolio .section-space{padding-block:clamp(40px,5.5vw,76px)}
+.portfolio .section-heading{gap:28px;margin-block:clamp(26px,3vw,40px)}
+.portfolio .section-heading>p{flex:0 1 350px;max-width:350px}
+.portfolio .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.portfolio .project-content{padding:clamp(20px,2.2vw,28px)}
+.portfolio .project-steps{gap:10px 16px;line-height:1.6}
+.portfolio .project-steps span{gap:10px}
+.portfolio .about-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.portfolio .monogram{display:block;width:fit-content;font-size:clamp(130px,17vw,210px);letter-spacing:-.12em;padding-bottom:22px}
+.portfolio .monogram small{position:static;display:block;font-size:10px;line-height:1.6;letter-spacing:1px;margin-top:8px;max-width:100%}
+.portfolio .skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.portfolio .experience-list{padding-inline:clamp(16px,2vw,25px)}
+.portfolio .experience-list article{grid-template-columns:28px minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.portfolio .experience-role{display:block;line-height:1.5}
+.portfolio .creative-disciplines{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-top:28px;margin-top:32px}
+.portfolio .creative-category-summary{padding:clamp(20px,2.2vw,30px)}
+.portfolio .creative-disciplines h3{font-size:clamp(25px,2.2vw,30px);line-height:1.15}
+.portfolio .creative-category-projects{padding:0 clamp(12px,2vw,25px) 20px}
+.portfolio .cafe-project-summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;padding:20px}
+.portfolio .cafe-summary-copy h3{font-size:clamp(22px,2.4vw,29px);line-height:1.2}
+.portfolio .cafe-summary-copy p{font-size:16px;line-height:1.4}
+.portfolio .cafe-summary-action{min-height:44px;gap:10px}
+.portfolio .cafe-summary-action svg{flex-shrink:0}
+.portfolio .calendar-overview{max-width:100%;white-space:normal;min-height:44px;text-align:left;line-height:1.4}
+.portfolio .calendar-overview svg{flex-shrink:0}
+.portfolio .cafe-caption{align-items:flex-start;line-height:1.4;gap:10px}
+.portfolio .cafe-caption>span:nth-child(2){flex:1;min-width:0}
+.portfolio .cafe-caption>svg{flex-shrink:0;margin-top:3px}
+.portfolio .cafe-project-meta{line-height:1.5}
+.portfolio .contact-headline{font-size:clamp(40px,6.5vw,94px);letter-spacing:-.035em;line-height:1.12}
+.portfolio .contact-headline em{letter-spacing:inherit}
+.portfolio .email-link{min-width:0;line-height:1.5}
+.portfolio .email-link svg,.portfolio .social-links svg{flex-shrink:0}
+.portfolio .social-links a{min-height:44px;line-height:1.4}
+.portfolio footer{line-height:1.6}
+.portfolio .video-project-player{padding:clamp(12px,2vw,24px)}
+.portfolio .video-project-player video{max-height:75dvh;width:min(100%,440px,42.1875dvh)}
+.portfolio .header-tools{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;min-width:0}
+.portfolio .header-tools .header-note{width:auto}
+.portfolio .tour-replay{position:static;min-height:44px;flex-shrink:0}
+.portfolio .tab-navigation button{min-height:44px}
+.portfolio .contact-title{display:block}
+
+/* Keep the image and every viewer control inside the visible viewport. */
+.gallery-dialog{width:min(900px,calc(100% - 24px));max-width:calc(100% - 24px);height:min(960px,calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden}
+.gallery-dialog[open]{display:flex}
+.gallery-dialog .gallery-dialog-content{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;width:100%;min-width:0;min-height:0;padding:16px}
+.gallery-dialog .gallery-toolbar{padding:0;gap:12px;line-height:1.5;min-width:0}
+.gallery-dialog .gallery-toolbar>span{overflow-wrap:anywhere}
+.gallery-dialog button{width:44px;height:44px;flex-shrink:0}
+.gallery-dialog .gallery-full-image{width:100%;height:100%;min-height:0;object-fit:contain}
+.gallery-dialog .gallery-controls{padding:0;gap:12px;min-width:0}
+.gallery-dialog .gallery-controls p{flex:1;min-width:0;font-size:clamp(14px,2vw,18px);overflow-wrap:anywhere;line-height:1.35}
+.gallery-dialog .gallery-controls small{line-height:1.4}
+
+@media(min-width:1200px){.portfolio .creative-disciplines{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){.portfolio .site-header{height:auto;min-height:112px;flex-wrap:wrap;padding-block:18px;gap:14px 24px;justify-content:center}.portfolio .header-note{display:block;width:100%;text-align:center;font-size:10px}.portfolio .tab-navigation{max-width:100%}.portfolio .tab-navigation button{padding-inline:16px;min-height:44px}.portfolio .hero-layout{gap:24px}}
+@media(max-width:900px){.portfolio .about-layout{grid-template-columns:1fr}.portfolio .monogram{font-size:130px;margin-top:20px}.portfolio .hero-layout{grid-template-columns:1fr}.portfolio h1{font-size:clamp(44px,9vw,78px)}.portfolio .hero-copy>p{max-width:580px}.portfolio .hero-art{width:min(100%,360px)}.portfolio .section-heading{align-items:flex-start;flex-wrap:wrap}.portfolio .section-heading>p{flex-basis:100%;max-width:560px}.portfolio .contact-headline>svg{position:static;display:block;width:48px;height:48px;margin-top:22px}.portfolio .contact-headline{padding-right:0}.portfolio .contact-bottom{align-items:flex-start}.portfolio .skills-grid{gap:24px}}
+@media(max-width:700px){.portfolio .site-header{gap:16px}.portfolio .wordmark{width:100%;text-align:center}.portfolio .tab-navigation{width:100%;justify-content:center}.portfolio .tab-navigation button{padding-inline:10px;font-size:14px}.portfolio .header-note{font-size:9px;letter-spacing:1px}.portfolio .hero-topline{align-items:flex-start}.portfolio .hero-layout{padding-top:30px}.portfolio .hero-copy>p{font-size:17px}.portfolio .hero-bottom{font-size:9px}.portfolio .section-label{font-size:10px}.portfolio .project-grid{grid-template-columns:1fr;gap:28px}.portfolio .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px}.portfolio .experience-list article{grid-template-columns:24px minmax(0,1fr);gap:10px}.portfolio .experience-list article>p{grid-column:2}.portfolio .contact-bottom{flex-direction:column;gap:18px}.portfolio .social-links{gap:12px 22px}.portfolio .creative-disciplines{grid-template-columns:1fr}.portfolio .creative-category-summary>svg{margin-bottom:20px}.portfolio .creative-category-projects .cafe-project{margin-top:16px}.portfolio .cafe-project-summary{grid-template-columns:60px minmax(0,1fr);gap:10px 14px;padding:16px}.portfolio :is(.cafe-project-thumbnail,.video-thumbnail){width:60px;height:75px;grid-row:1/3;align-self:start}.portfolio .cafe-summary-copy{grid-column:2}.portfolio .cafe-summary-action{grid-column:2;justify-content:space-between;font-size:14px;min-height:36px}.portfolio .cafe-summary-action>span.when-collapsed{display:inline!important}.portfolio .cafe-summary-action>span.when-expanded{display:none!important}.portfolio .cafe-project-details[open]>.cafe-project-summary .when-collapsed{display:none!important}.portfolio .cafe-project-details[open]>.cafe-project-summary .when-expanded{display:inline!important}.portfolio .cafe-summary-copy .project-eyebrow{font-size:9px;letter-spacing:.7px;line-height:1.5}.portfolio .cafe-summary-copy p{font-size:15px}.portfolio .cafe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.portfolio .cafe-expanded-content{padding:20px 16px}.portfolio .cafe-expand{width:32px;height:32px;right:8px;bottom:8px}.portfolio .cafe-caption{font-size:15px}.portfolio .cafe-caption>span:first-child{font-size:10px}.portfolio .email-link{font-size:clamp(15px,4.5vw,18px)}}
+@media(max-width:480px){.portfolio .tab-navigation{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-radius:20px;padding:5px;gap:3px}.portfolio .tab-navigation button{grid-column:span 2;padding:11px 5px;font-size:14px;border-radius:14px}.portfolio .tab-navigation button:nth-child(n+4){grid-column:span 3}.portfolio .hero-actions{gap:12px 20px}.portfolio .hero-art{max-width:300px}.portfolio .core>span{font-size:70px!important}.portfolio .cafe-grid{grid-template-columns:1fr}.portfolio .gallery-dialog-content{padding:12px}.portfolio .cafe-summary-copy h3{font-size:22px}.portfolio .skills-grid{gap:18px}.portfolio .practice-list{padding:18px}.portfolio .practice-list svg{flex-shrink:0}.portfolio .creative-category-summary{padding:22px}.portfolio footer{gap:18px;font-size:10px}}
+@media(max-width:360px){.portfolio .skills-grid{grid-template-columns:1fr}.portfolio .hero-topline>span:first-child{font-size:10px}.portfolio .hero-bottom{font-size:9px}.portfolio .hero-art{max-width:260px}.portfolio .type-art em{font-size:54px}.portfolio .flow-art{transform:scale(.86)}.portfolio .cafe-project-summary{padding:14px;gap:10px}.portfolio .creative-category-projects{padding-inline:10px}}
+@media(max-height:500px){.gallery-dialog .gallery-dialog-content{gap:8px;padding:10px}.gallery-dialog .gallery-toolbar{font-size:10px}.gallery-dialog .gallery-controls small{margin-top:2px}.portfolio .section-space{padding-block:36px}}
+
+/* The tour reserves its measured height, including the character and controls. */
+.portfolio .welcome-tour{height:100dvh;width:100%;max-height:100dvh}
+.portfolio .tour-layout{right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:min(760px,calc(100% - 40px));max-height:calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));align-items:flex-end}
+.portfolio .tour-character{width:210px;flex:0 0 auto}
+.portfolio .tour-character>span{line-height:1.5}
+.portfolio .tour-card{display:flex;flex-direction:column;gap:20px;width:100%;min-width:0;max-height:calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:24px;overflow:hidden}
+.portfolio .tour-top{flex-shrink:0;margin:0;gap:12px;flex-wrap:wrap}
+.portfolio .tour-top>span{line-height:1.5}
+.portfolio .tour-top button{min-height:36px;flex-shrink:0;margin-left:auto;font-size:14px}
+.portfolio .tour-card h2{font-size:clamp(23px,2vw,29px);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px}
+.portfolio .tour-card p{font-size:16px;line-height:1.5;max-width:none}
+.portfolio .tour-message{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.portfolio .tour-message:focus-visible{outline:2px solid #7798ef;outline-offset:-2px}
+.portfolio .tour-bottom{flex-shrink:0;flex-wrap:wrap;gap:14px;margin:0}
+.portfolio .tour-progress{flex-shrink:0}
+.portfolio .tour-actions{margin-left:auto;min-width:0}
+.portfolio .tour-actions button{min-height:44px}
+.portfolio .tour-actions .tour-back{width:44px;flex-shrink:0}
+.portfolio .tour-actions .tour-next{white-space:normal;line-height:1.3}
+.portfolio .tour-spotlight{transition:none}
+@media(max-width:700px){.portfolio .tour-layout{width:calc(100% - 24px);right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));flex-direction:column;align-items:flex-end;gap:0}.portfolio .tour-character{position:relative;right:auto;bottom:auto;width:100px;margin:0 16px -6px 0}.portfolio .tour-character>span{display:none}.portfolio .tour-card{flex:0 1 auto;padding:18px 20px;gap:14px;max-height:calc(100dvh - 136px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.portfolio .tour-card:before{display:none}.portfolio .tour-card h2{font-size:24px}.portfolio .tour-card p{font-size:15px}.portfolio .tour-progress i{width:9px}.portfolio .tour-top>span{font-size:8px;letter-spacing:1px}.portfolio .tour-actions .tour-next{padding-inline:14px}.portfolio .tour-bottom{gap:12px}}
+@media(max-height:550px) and (min-width:701px){.portfolio .tour-layout{width:min(720px,calc(100% - 32px));right:max(16px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-height:calc(100dvh - 24px)}.portfolio .tour-character{width:120px;margin-right:4px}.portfolio .tour-character>span{font-size:8px;letter-spacing:1px}.portfolio .tour-card{padding:16px 20px;gap:10px;max-height:calc(100dvh - 24px)}.portfolio .tour-card h2{font-size:22px;margin-bottom:8px}.portfolio .tour-card p{font-size:14px;line-height:1.4}.portfolio .tour-top button{min-height:30px}.portfolio .tour-bottom{gap:10px}}
+@media(max-height:450px) and (max-width:700px){.portfolio .tour-character{width:64px;margin-right:14px}.portfolio .tour-card{max-height:calc(100dvh - 94px);padding:12px 16px;gap:8px}.portfolio .tour-card h2{font-size:21px;margin-bottom:6px}.portfolio .tour-card p{font-size:14px}.portfolio .tour-top button{min-height:30px}.portfolio .tour-actions button{min-height:40px}.portfolio .tour-actions .tour-back{width:40px}}
+@media(max-width:360px){.portfolio .tour-progress>div{gap:3px}.portfolio .tour-progress i{width:6px}.portfolio .tour-actions{gap:6px}.portfolio .tour-actions .tour-next{font-size:13px;padding-inline:10px;gap:6px}.portfolio .tour-bottom{gap:10px}}

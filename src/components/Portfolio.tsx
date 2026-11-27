@@ -6,6 +6,7 @@ import "./portfolio.css";
 import { CreativeGallery } from "./CreativeGallery";
 import { VideoProjects } from "./VideoProjects";
 import { WelcomeTour } from "./WelcomeTour";
+import "./responsive.css";
 
 const notes = [
   { type: "MACHINE LEARNING", name: "Signal over noise.", text: "An SMS classification system that turns incoming messages into clear decisions.", steps: ["MESSAGE", "CLASSIFY", "SIGNAL"], detail: "Compared multiple machine learning models and connected the classifier to a desktop interface for real-time predictions. The recorded SVM result was 84% accuracy.", art: "signal" },
@@ -64,13 +65,12 @@ export function Portfolio() {
   }
   const categories = Array.from(new Set(data.skills.map(s => s.category)));
   return <main className="portfolio" id="top" onClick={followInternalLink}>
-    <WelcomeTour navigate={selectTab} activeTab={activeTab} />
     <header className="site-header wrap">
       <a className="wordmark" href="#home" aria-label="Omar home">omar<span>✳</span></a>
       <nav className="tab-navigation" role="tablist" aria-label="Portfolio sections" onKeyDown={navigateTabs}>
         {tabs.map(tab => <button type="button" key={tab.id} id={"tab-" + tab.id} role="tab" aria-selected={activeTab === tab.id} aria-controls={"panel-" + tab.id} tabIndex={activeTab === tab.id ? 0 : -1} onClick={() => selectTab(tab.id)}>{tab.label}</button>)}
       </nav>
-      <span className="header-note">DESIGN · FILM · AI</span>
+      <div className="header-tools"><span className="header-note">DESIGN · FILM · AI</span><WelcomeTour navigate={selectTab} activeTab={activeTab} /></div>
     </header>
     <div id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabIndex={0} hidden={activeTab !== "home"}>
     <section className="hero wrap" aria-labelledby="hero-title"><div className="hero-topline"><span><i className="status-dot" /> AI DESIGNER · AI VIDEO MAKER · VIDEO EDITOR</span><span>PORTFOLIO — {new Date().getFullYear()}</span></div>
@@ -119,7 +119,7 @@ export function Portfolio() {
       </section>
     </div>
     <div id="panel-talk" role="tabpanel" aria-labelledby="tab-talk" tabIndex={0} hidden={activeTab !== "talk"}>
-    <section className="contact-section" id="contact"><div className="wrap"><div className="section-label"><span>04 / WHAT’S NEXT?</span><span><i className="status-dot" /> OPEN TO A CONVERSATION</span></div><a className="contact-headline" href={`mailto:${data.email}`}>Have an idea?<br /><em>Let’s make it real.</em><ArrowUpRight /></a><div className="contact-bottom"><a className="email-link" href={`mailto:${data.email}`}><Mail size={18} />{data.email}</a><div className="social-links"><a href={data.socials.github} target="_blank" rel="noopener noreferrer"><Github size={17} />GitHub <ArrowUpRight size={13} /></a><a href={data.socials.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} />LinkedIn <ArrowUpRight size={13} /></a><a href={data.socials.instagram} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={13} /></a></div></div><footer><span>© {new Date().getFullYear()} Omar. Made with intention.</span><a href="#top">BACK TO TOP ↑</a></footer></div></section>
+    <section className="contact-section" id="contact"><div className="wrap"><div className="section-label"><span>04 / WHAT’S NEXT?</span><span><i className="status-dot" /> OPEN TO A CONVERSATION</span></div><a className="contact-headline" href={`mailto:${data.email}`}><span className="contact-title">Have an idea?<br /><em>Let’s make it real.</em></span><ArrowUpRight /></a><div className="contact-bottom"><a className="email-link" href={`mailto:${data.email}`}><Mail size={18} />{data.email}</a><div className="social-links"><a href={data.socials.github} target="_blank" rel="noopener noreferrer"><Github size={17} />GitHub <ArrowUpRight size={13} /></a><a href={data.socials.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} />LinkedIn <ArrowUpRight size={13} /></a><a href={data.socials.instagram} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={13} /></a></div></div><footer><span>© {new Date().getFullYear()} Omar. Made with intention.</span><a href="#top">BACK TO TOP ↑</a></footer></div></section>
     </div>
   </main>;
 }
