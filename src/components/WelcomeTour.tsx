@@ -28,9 +28,11 @@ export function WelcomeTour({ navigate, activeTab }: { navigate: (tab: Destinati
   const latestTab = useRef(activeTab);
   latestTab.current = activeTab;
   const originalDetails = useRef(new Map<HTMLDetailsElement, boolean>());
+  const autoStartTimer = useRef<number | null>(null);
   const running = step !== null;
 
   const start = useCallback(() => {
+    if (autoStartTimer.current !== null) { window.clearTimeout(autoStartTimer.current); autoStartTimer.current = null; }
     returnTab.current = latestTab.current;
     originalDetails.current.clear();
     document.querySelectorAll<HTMLDetailsElement>(".creative-category, .creative-category .cafe-project-details").forEach(item => originalDetails.current.set(item, item.open));
@@ -39,13 +41,14 @@ export function WelcomeTour({ navigate, activeTab }: { navigate: (tab: Destinati
 
   useEffect(() => {
     try { if (localStorage.getItem(seenKey)) return; } catch { /* A tour also works without storage. */ }
-    const timer = window.setTimeout(start, 650);
-    return () => window.clearTimeout(timer);
+    autoStartTimer.current = window.setTimeout(start, 650);
+    return () => { if (autoStartTimer.current !== null) window.clearTimeout(autoStartTimer.current); };
     // Check once per visit; navigation must not restart the introduction.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function finish(skipped = false) {
+    if (autoStartTimer.current !== null) { window.clearTimeout(autoStartTimer.current); autoStartTimer.current = null; }
     try { localStorage.setItem(seenKey, "done"); } catch { /* Private browsing may disable storage. */ }
     originalDetails.current.forEach((open, item) => { if (item.isConnected) item.open = open; });
     dialog.current?.close();
