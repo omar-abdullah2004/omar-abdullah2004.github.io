@@ -9,6 +9,8 @@ import { VideoProjects } from "./VideoProjects";
 import { WelcomeTour } from "./WelcomeTour";
 import "./responsive.css";
 import "./bilingual.css";
+import { StudioEffects, OrbitScene, SelectedStories, ContactCharacter, CategoryCover } from "./StudioExperience";
+import "./studio.css";
 
 const sourceNotes = [
   { type: "MACHINE LEARNING", name: "Signal over noise.", text: "An SMS classification system that turns incoming messages into clear decisions.", steps: ["MESSAGE", "CLASSIFY", "SIGNAL"], detail: "Compared multiple machine learning models and connected the classifier to a desktop interface for real-time predictions. The recorded SVM result was 84% accuracy.", art: "signal" },
@@ -55,9 +57,21 @@ export function Portfolio() {
     window.history.pushState(null, "", "#" + id);
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
+  function openFeaturedProject(id: string, category: string) {
+    selectTab("portfolio");
+    requestAnimationFrame(() => {
+      const project = document.querySelector<HTMLElement>(`[data-project="${id}"]${category === "creation" ? '[data-category="creation"]' : ''}`);
+      if (!project) return;
+      const parent = project.closest<HTMLDetailsElement>(".creative-category");
+      if (parent) parent.open = true;
+      const details = project.querySelector<HTMLDetailsElement>(".cafe-project-details");
+      if (details) details.open = true;
+      requestAnimationFrame(() => project.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
+    });
+  }
   function followInternalLink(event: MouseEvent<HTMLElement>) {
     const anchor = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
-    if (!anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.defaultPrevented || !anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const destination = destinations[anchor.hash.slice(1)];
     if (destination) { event.preventDefault(); selectTab(destination); }
   }
@@ -73,6 +87,7 @@ export function Portfolio() {
   }
   const categories = Array.from(new Set(data.skills.map(s => s.category)));
   return <main className="portfolio" id="top" onClick={followInternalLink}>
+    <StudioEffects activeTab={activeTab} />
     <header className="site-header wrap">
       <a className="wordmark" href="#home" aria-label={t("Omar home")}>{t("omar")}<span>✳</span></a>
       <nav className="tab-navigation" role="tablist" aria-label={t("Portfolio sections")} onKeyDown={navigateTabs}>
@@ -82,10 +97,11 @@ export function Portfolio() {
     </header>
     <div id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabIndex={0} hidden={activeTab !== "home"}>
     <section className="hero wrap" aria-labelledby="hero-title"><div className="hero-topline"><span><i className="status-dot" /> {t("AI DESIGNER · AI VIDEO MAKER · VIDEO EDITOR")}</span><span>{t("PORTFOLIO —")}{new Date().getFullYear()}</span></div>
-      <div className="hero-layout"><div className="hero-copy"><h1 id="hero-title">{t("Intelligence.")}<br />{t("Imagination.")}<br /><em>{t("Real impact.")}</em></h1><p>{t("I’m Omar — an AI designer, AI video maker, and video editor. I bring ideas to life through visuals, motion, and creative technology.")}</p><div className="hero-actions"><a href="#portfolio" className="button button-dark">{t("Explore my portfolio")}<ArrowUpRight size={19} /></a><a href="#about" className="text-link">{t("A little about me")}<ArrowDown size={16} /></a></div></div>
-        <div className="hero-art" role="img" aria-label={t("Abstract orbit sculpture representing the intersection of intelligence and imagination")}><div className="orbital-cross cross-one" /><div className="orbital-cross cross-two" /><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" /><div className="core"><span>{t("o")}<span>{t("m")}</span></span></div><div className="art-coordinate">{t("FIG. 01 / CONNECTING POSSIBILITIES")}</div><div className="orbit-tag"><span>{t("HUMAN CURIOSITY")}</span><Plus size={12} /><span>{t("MACHINE INTELLIGENCE")}</span></div><span className="floating-point point-a" /><span className="floating-point point-b" /></div></div>
+      <div className="hero-layout"><div className="hero-copy"><div className="hero-kicker"><span className="kicker-line" />{t("INDEPENDENT CREATIVE / AMMAN, JORDAN")}</div><h1 id="hero-title"><span className="hero-title-line"><span>{t("Intelligence.")}</span></span><span className="hero-title-line"><span>{t("Imagination.")}</span></span><span className="hero-title-line"><em>{t("Real impact.")}</em></span></h1><p>{t("I’m Omar — an AI designer, AI video maker, and video editor. I bring ideas to life through visuals, motion, and creative technology.")}</p><div className="hero-actions"><a href="#portfolio" className="button button-dark">{t("Explore my portfolio")}<ArrowUpRight size={19} /></a><a href="#about" className="text-link">{t("A little about me")}<ArrowDown size={16} /></a></div></div>
+        <OrbitScene /></div>
       <div className="hero-bottom"><span>{t("ENGINEERING MEETS EXPRESSION")}</span><span>{t("BUILT WITH CURIOSITY")}<Plus size={13} /></span></div></section>
     <div className="discipline-strip"><div className="wrap"><span>{t("AI design")}</span><b>✳</b><span>{t("AI video creation")}</span><b>✳</b><span>{t("Video editing")}</span><b>✳</b><span>{t("Creative production")}</span></div></div>
+    <SelectedStories onOpen={openFeaturedProject} />
     </div>
     <div id="panel-work" role="tabpanel" aria-labelledby="tab-work" tabIndex={0} hidden={activeTab !== "work"}>
     <section id="projects" className="work-section wrap section-space"><div className="section-label"><span>{t("01 / SELECTED WORK")}</span><span>{t("IDEAS BUILT INTO SYSTEMS")}</span></div><div className="section-heading"><h2>{t("Curiosity,")}<br /><em>{t("put to work.")}</em></h2><p>{t("A selection of projects at the intersection of intelligent systems, practical tools, and creative possibility.")}</p></div>
@@ -101,19 +117,20 @@ export function Portfolio() {
         <div className="section-heading"><h2 id="portfolio-title">{t("Ideas into visuals.")}<br /><em>{t("Stories into motion.")}</em></h2><p>{t("I bring ideas to life through AI design, AI video creation, video editing, and motion graphics.")}</p></div>
         <div className="creative-disciplines">
           <details className="creative-category">
-            <summary className="creative-category-summary"><Palette size={30} strokeWidth={1.4} /><span>{t("01 / DESIGN")}</span><h3>{t("AI Design")}</h3><p>{t("Visual concepts and AI-generated imagery shaped by creative direction.")}</p><div className="category-toggle"><span className="when-collapsed">{t("View projects")}</span><span className="when-expanded">{t("Close category")}</span><Plus size={19} /></div></summary>
+            <summary className="creative-category-summary"><CategoryCover image="/portfolio/y-cafe-july/2.webp" /><Palette size={30} strokeWidth={1.4} /><span>{t("01 / DESIGN")}</span><h3>{t("AI Design")}</h3><p>{t("Visual concepts and AI-generated imagery shaped by creative direction.")}</p><div className="category-toggle"><span className="when-collapsed">{t("View projects")}</span><span className="when-expanded">{t("Close category")}</span><Plus size={19} /></div></summary>
             <div className="creative-category-projects"><CreativeGallery /><CreativeGallery project="great" /><CreativeGallery project="nafeesah" /><CreativeGallery project="ramadan" /><CreativeGallery project="izhiman" /><CreativeGallery project="shanta" /><CreativeGallery project="zya" /><CreativeGallery project="malaysia" /></div>
           </details>
           <details className="creative-category">
-            <summary className="creative-category-summary"><Film size={30} strokeWidth={1.4} /><span>{t("02 / MOTION")}</span><h3>{t("AI Video Creation")}</h3><p>{t("Ideas developed into moving images through generative AI.")}</p><div className="category-toggle"><span className="when-collapsed">{t("View films")}</span><span className="when-expanded">{t("Close category")}</span><Plus size={19} /></div></summary>
+            <summary className="creative-category-summary"><CategoryCover image="/portfolio/great-videos/film-01.jpg" /><Film size={30} strokeWidth={1.4} /><span>{t("02 / MOTION")}</span><h3>{t("AI Video Creation")}</h3><p>{t("Ideas developed into moving images through generative AI.")}</p><div className="category-toggle"><span className="when-collapsed">{t("View films")}</span><span className="when-expanded">{t("Close category")}</span><Plus size={19} /></div></summary>
             <div className="creative-category-projects"><VideoProjects category="creation" /></div>
           </details>
           <details className="creative-category">
-            <summary className="creative-category-summary"><Clapperboard size={30} strokeWidth={1.4} /><span>{t("03 / EDIT")}</span><h3>{t("Video Editing")}</h3><p>{t("Shaping footage through pacing, sequence, and visual storytelling.")}</p><div className="category-toggle"><span className="when-collapsed">{t("View films")}</span><span className="when-expanded">{t("Close category")}</span><Plus size={19} /></div></summary>
+            <summary className="creative-category-summary"><CategoryCover image="/portfolio/maddox-video/poster.jpg" /><Clapperboard size={30} strokeWidth={1.4} /><span>{t("03 / EDIT")}</span><h3>{t("Video Editing")}</h3><p>{t("Shaping footage through pacing, sequence, and visual storytelling.")}</p><div className="category-toggle"><span className="when-collapsed">{t("View films")}</span><span className="when-expanded">{t("Close category")}</span><Plus size={19} /></div></summary>
             <div className="creative-category-projects"><VideoProjects category="editing" /></div>
           </details>
           <details className="creative-category">
             <summary className="creative-category-summary">
+              <CategoryCover image="/portfolio/y-cafe-video/poster.jpg" />
               <Layers size={30} strokeWidth={1.4} />
               <span>{t("04 / GRAPHICS")}</span>
               <h3>{t("Motion Graphics Videos")}</h3>
@@ -127,7 +144,7 @@ export function Portfolio() {
       </section>
     </div>
     <div id="panel-talk" role="tabpanel" aria-labelledby="tab-talk" tabIndex={0} hidden={activeTab !== "talk"}>
-    <section className="contact-section" id="contact"><div className="wrap"><div className="section-label"><span>{t("04 / WHAT’S NEXT?")}</span><span><i className="status-dot" /> {t("OPEN TO A CONVERSATION")}</span></div><a className="contact-headline" href={`mailto:${data.email}`}><span className="contact-title">{t("Have an idea?")}<br /><em>{t("Let’s make it real.")}</em></span><ArrowUpRight /></a><div className="contact-bottom"><a className="email-link" href={`mailto:${data.email}`}><Mail size={18} />{data.email}</a><div className="social-links"><a href={data.socials.github} target="_blank" rel="noopener noreferrer"><Github size={17} />{t("GitHub")}<ArrowUpRight size={13} /></a><a href={data.socials.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} />{t("LinkedIn")}<ArrowUpRight size={13} /></a><a href={data.socials.instagram} target="_blank" rel="noopener noreferrer">{t("Instagram")}<ArrowUpRight size={13} /></a></div></div><footer><span>© {new Date().getFullYear()} {t("Omar. Made with intention.")}</span><a href="#top">{t("BACK TO TOP ↑")}</a></footer></div></section>
+    <section className="contact-section" id="contact"><div className="wrap"><div className="section-label"><span>{t("04 / WHAT’S NEXT?")}</span><span><i className="status-dot" /> {t("OPEN TO A CONVERSATION")}</span></div><div className="contact-composition"><ContactCharacter /><a className="contact-headline" href={`mailto:${data.email}`}><span className="contact-title">{t("Have an idea?")}<br /><em>{t("Let’s make it real.")}</em></span><ArrowUpRight /></a></div><div className="contact-bottom"><a className="email-link" href={`mailto:${data.email}`}><Mail size={18} />{data.email}</a><div className="social-links"><a href={data.socials.github} target="_blank" rel="noopener noreferrer"><Github size={17} />{t("GitHub")}<ArrowUpRight size={13} /></a><a href={data.socials.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17} />{t("LinkedIn")}<ArrowUpRight size={13} /></a><a href={data.socials.instagram} target="_blank" rel="noopener noreferrer">{t("Instagram")}<ArrowUpRight size={13} /></a></div></div><footer><span>© {new Date().getFullYear()} {t("Omar. Made with intention.")}</span><a href="#top">{t("BACK TO TOP ↑")}</a></footer></div></section>
     </div>
   </main>;
 }

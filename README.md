@@ -14,6 +14,12 @@ Cairo is bundled locally for Arabic alongside League Spartan for English.
 Serve the static export on port 3017, then run `npx playwright test` (uses installed Chrome).
 Set `PORTFOLIO_TEST_URL` to check another preview or the deployed website.
 
+## Studio interactions
+
+The home screen features a CSS orbital sculpture, selected project stories, and direct links into the corresponding collections. `StudioExperience.tsx` owns progressive scroll reveals, restrained pointer interactions, and the character scenes; `studio.css` contains the shared visual direction.
+
+Film previews are muted, requested only after a desktop hover, and paused when leaving or closing a category. Touch visitors open the full player directly. Reduced-motion preferences disable ambient animation, pointer transforms, and preview autoplay.
+
 ## Local preview
 
 Run `npm ci`, then `npm run dev`.

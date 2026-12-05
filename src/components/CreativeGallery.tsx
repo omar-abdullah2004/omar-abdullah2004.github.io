@@ -239,7 +239,7 @@ export function CreativeGallery({ project = "y-cafe" }: { project?: keyof typeof
     setActiveIndex(index => ((index ?? 0) + direction + designs.length) % designs.length);
   }
 
-  return <section className="cafe-project" aria-labelledby={titleId}>
+  return <section className="cafe-project" data-project={id} aria-labelledby={titleId}>
     <details className="cafe-project-details">
       <summary className="cafe-project-summary">
         <Image className="cafe-project-thumbnail" src={`${assetPath}/${thumbnail}`} alt="" width={108} height={135} sizes="108px" />
@@ -251,6 +251,7 @@ export function CreativeGallery({ project = "y-cafe" }: { project?: keyof typeof
       <div><p>{description}</p></div>
       {hasOverview && <button className="calendar-overview" type="button" onClick={() => open(designCount)}>{t("View calendar overview")}<ArrowUpRight size={18} /></button>}
     </div>
+    {hasOverview && <button type="button" className="calendar-stage" onClick={() => open(designCount)} aria-label={t("View calendar overview")}><div className="calendar-stage-heading"><span>{t("THE COMPLETE PICTURE")}</span><span>{countLabel} {t("DESIGNS")} ↗</span></div><Image src={`${assetPath}/overview.webp`} alt={t("View calendar overview")} width={1080} height={1350} sizes="(max-width:700px) 90vw, 65vw" /><span className="calendar-stage-footer">{t("One vision. Every detail.")}</span></button>}
     <div className="cafe-project-meta"><span>{brand.toUpperCase()}</span><span>{collection.toUpperCase()}</span><span>{countLabel} {t("DESIGNS")}</span></div>
     <div className="cafe-grid">{designs.slice(0, designCount).map((design, index) => <button className="cafe-tile" key={design.file} type="button" onClick={() => open(index)} aria-label={`${locale === "ar" ? "افتح التصميم" : "Open design"} ${index + 1}: ${design.title}`}>
       <div className="cafe-image"><Image src={`${assetPath}/${design.file}`} alt={design.alt} width={1122} height={1402} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" /><span className="cafe-expand" aria-hidden="true"><ArrowUpRight size={22} /></span></div>

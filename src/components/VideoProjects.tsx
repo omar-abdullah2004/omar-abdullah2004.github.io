@@ -1,9 +1,9 @@
 "use client";
 import { useLanguage, localize } from "@/i18n/Language";
 
-import Image from "next/image";
+import { VideoPreview } from "./VideoPreview";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Play } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 const videoCategoryLabels = {
   creation: "AI VIDEO CREATION",
@@ -68,10 +68,10 @@ function VideoProject({ film: originalFilm, category }: { film: Film; category: 
     return () => document.removeEventListener("toggle", pauseWhenHidden, true);
   }, []);
 
-  return <section className="cafe-project video-project" aria-labelledby={titleId}>
+  return <section className="cafe-project video-project" data-project={film.id} data-category={category} aria-labelledby={titleId}>
     <details className="cafe-project-details" onToggle={event => setExpanded(event.currentTarget.open)}>
       <summary className="cafe-project-summary">
-        <div className="video-thumbnail"><Image src={poster} alt="" width={62} height={110} sizes="88px" /><span><Play size={16} fill="currentColor" /></span></div>
+        <VideoPreview poster={poster} source={film.source} expanded={expanded} />
         <div className="cafe-summary-copy"><span className="project-eyebrow">{t(videoCategoryLabels[category])} / {film.duration}</span><h3 id={titleId}>{film.title}</h3><p>{film.brand} {t("· Portrait film")}</p></div>
         <span className="cafe-summary-action"><span className="when-collapsed">{t("Watch film")}</span><span className="when-expanded">{t("Close film")}</span><ChevronDown size={21} /></span>
       </summary>

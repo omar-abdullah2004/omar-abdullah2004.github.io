@@ -35,7 +35,7 @@ test("Arabic default, translated galleries and tour, persistent English switch",
   await page.getByRole("tab", { name: "Portfolio", exact: true }).click();
   await page.locator(".creative-category-summary").nth(1).click();
   await page.locator(".video-project .cafe-project-summary").first().click();
-  await expect(page.locator(".video-project video").first()).toHaveAttribute("controls", "");
+  await expect(page.locator(".video-project video:not([aria-hidden])").first()).toHaveAttribute("controls", "");
   expect(errors).toEqual([]);
 });
 
@@ -50,6 +50,11 @@ for (const width of [360, 768, 1440]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     }
     await page.getByRole("tab", { name: "الرئيسية", exact: true }).click();
+    for (const card of await page.locator("#panel-home .reveal-item").all()) {
+      await card.scrollIntoViewIfNeeded();
+      await expect(card).toHaveClass(/is-revealed/);
+    }
+    await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ path: `test-results/arabic-${width}.png`, fullPage: true, animations: "disabled" });
   });
 }
