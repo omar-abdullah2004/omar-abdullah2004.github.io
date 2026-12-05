@@ -1,0 +1,27 @@
+.language-switch{border:1px solid #050a3030;border-radius:24px;padding:9px 16px;background:#f8faffb8;color:#050a30;font:600 14px var(--font-league-spartan),var(--font-arabic),sans-serif;min-height:44px;cursor:pointer}
+.language-switch:hover{background:#e4ebff}.language-switch:focus-visible{outline:2px solid #050a30;outline-offset:4px}
+html[lang="ar"] body,html[lang="ar"] .portfolio{font-family:var(--font-arabic),var(--font-league-spartan),sans-serif}
+html[lang="ar"] .portfolio :is(h1,h2,h3,p,button,summary,small,.section-label,.hero-topline,.hero-bottom,.project-meta,.experience-date,.art-label,.art-coordinate,.orbit-tag,.project-steps,footer,.contact-title,em){font-family:var(--font-arabic),sans-serif;letter-spacing:0;font-style:normal}
+html[lang="ar"] .portfolio h1{line-height:1.45;font-size:clamp(42px,5.5vw,78px);font-weight:700;letter-spacing:0}
+html[lang="ar"] .portfolio h2,html[lang="ar"] .portfolio h2 em{line-height:1.6;letter-spacing:0;font-weight:600}
+html[lang="ar"] .portfolio h3{line-height:1.65}
+html[lang="ar"] .portfolio p{line-height:1.95}
+html[lang="ar"] .portfolio :is(.hero-topline,.hero-bottom,.section-label,.project-eyebrow,.project-meta,.cafe-project-meta){line-height:1.9;letter-spacing:0}
+html[lang="ar"] .portfolio .contact-headline,html[lang="ar"] .portfolio .contact-headline em{line-height:1.6;letter-spacing:0}
+html[lang="ar"] .portfolio .calendar-overview{text-align:start}
+html[lang="ar"] .portfolio .wordmark,html[lang="ar"] .portfolio .monogram,html[lang="ar"] .portfolio .core{direction:ltr;font-family:var(--font-league-spartan),sans-serif}
+html[lang="ar"] .portfolio :is(.email-link,.social-links a,.tech-tags,.video-project-player video){direction:ltr;unicode-bidi:isolate}
+html[lang="ar"] .portfolio .hero-art,html[lang="ar"] .system-art{direction:ltr}
+html[lang="ar"] .portfolio .contact-headline{padding-right:0;padding-left:110px}
+html[lang="ar"] .portfolio .contact-headline>svg{right:auto;left:0;transform:scaleX(-1)}
+html[lang="ar"] .portfolio :is(.text-link,.button,.calendar-overview,.gallery-controls,.tour-actions) svg{transform:scaleX(-1)}
+html[lang="ar"] .portfolio .tour-card:before{left:auto;right:-9px}
+html[lang="ar"] .portfolio .tour-character{margin-right:0;margin-left:-8px}
+html[lang="ar"] .portfolio .tour-layout{right:auto;left:max(20px,env(safe-area-inset-left));direction:rtl}
+html[lang="ar"] .portfolio .tour-card h2{line-height:1.7;letter-spacing:0;font-size:clamp(21px,2vw,27px)}
+html[lang="ar"] .portfolio .tour-card p{line-height:1.9}
+html[lang="ar"] .portfolio .tour-top button,html[lang="ar"] .portfolio .tour-actions{margin-left:0;margin-right:auto}
+html[lang="ar"] .portfolio .tour-top>span{letter-spacing:0;font-size:11px}
+@media(max-width:1100px){.portfolio .header-tools{gap:12px}}
+@media(max-width:900px){html[lang="ar"] .portfolio .contact-headline{padding-left:0}}
+@media(max-width:700px){html[lang="ar"] .portfolio .tour-layout{left:max(12px,env(safe-area-inset-left))}html[lang="ar"] .portfolio .tour-character{margin:0 0 -6px 16px}html[lang="ar"] .portfolio .tour-card h2{font-size:21px}html[lang="ar"] .portfolio .tour-card p{font-size:14px}}

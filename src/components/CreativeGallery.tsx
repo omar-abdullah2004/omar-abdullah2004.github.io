@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage, localize } from "@/i18n/Language";
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -212,7 +213,8 @@ const projects = {
 };
 
 export function CreativeGallery({ project = "y-cafe" }: { project?: keyof typeof projects }) {
-  const { id, brand, period, collection, kind, thumbnail, hasOverview, description, designs } = projects[project];
+  const { t, locale } = useLanguage();
+  const { id, brand, period, collection, kind, thumbnail, hasOverview, description, designs } = localize(projects[project], locale);
   const designCount = designs.length - (hasOverview ? 1 : 0);
   const countLabel = String(designCount).padStart(2, "0");
   const titleId = id + "-title";
@@ -241,25 +243,25 @@ export function CreativeGallery({ project = "y-cafe" }: { project?: keyof typeof
     <details className="cafe-project-details">
       <summary className="cafe-project-summary">
         <Image className="cafe-project-thumbnail" src={`${assetPath}/${thumbnail}`} alt="" width={108} height={135} sizes="108px" />
-        <div className="cafe-summary-copy"><span className="project-eyebrow">{kind} / {countLabel} DESIGNS</span><h3 id={titleId}>{brand}</h3><p>{collection}</p></div>
-        <span className="cafe-summary-action"><span className="when-collapsed">View project</span><span className="when-expanded">Close project</span><ChevronDown size={21} /></span>
+        <div className="cafe-summary-copy"><span className="project-eyebrow">{kind} / {countLabel} {t("DESIGNS")}</span><h3 id={titleId}>{brand}</h3><p>{collection}</p></div>
+        <span className="cafe-summary-action"><span className="when-collapsed">{t("View project")}</span><span className="when-expanded">{t("Close project")}</span><ChevronDown size={21} /></span>
       </summary>
       <div className="cafe-expanded-content">
     <div className="cafe-project-heading">
       <div><p>{description}</p></div>
-      {hasOverview && <button className="calendar-overview" type="button" onClick={() => open(designCount)}>View calendar overview <ArrowUpRight size={18} /></button>}
+      {hasOverview && <button className="calendar-overview" type="button" onClick={() => open(designCount)}>{t("View calendar overview")}<ArrowUpRight size={18} /></button>}
     </div>
-    <div className="cafe-project-meta"><span>{brand.toUpperCase()}</span><span>{collection.toUpperCase()}</span><span>{countLabel} DESIGNS</span></div>
-    <div className="cafe-grid">{designs.slice(0, designCount).map((design, index) => <button className="cafe-tile" key={design.file} type="button" onClick={() => open(index)} aria-label={`Open design ${index + 1}: ${design.title}`}>
+    <div className="cafe-project-meta"><span>{brand.toUpperCase()}</span><span>{collection.toUpperCase()}</span><span>{countLabel} {t("DESIGNS")}</span></div>
+    <div className="cafe-grid">{designs.slice(0, designCount).map((design, index) => <button className="cafe-tile" key={design.file} type="button" onClick={() => open(index)} aria-label={`${locale === "ar" ? "افتح التصميم" : "Open design"} ${index + 1}: ${design.title}`}>
       <div className="cafe-image"><Image src={`${assetPath}/${design.file}`} alt={design.alt} width={1122} height={1402} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" /><span className="cafe-expand" aria-hidden="true"><ArrowUpRight size={22} /></span></div>
       <span className="cafe-caption"><span>{String(index + 1).padStart(2, "0")}</span><span>{design.title}</span><ArrowUpRight size={16} /></span>
     </button>)}</div>
       </div>
     </details>
-    <dialog ref={dialog} className="gallery-dialog" aria-labelledby={captionId} onClose={() => setActiveIndex(null)} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }} onKeyDown={event => { if (event.key === "ArrowRight") { event.preventDefault(); step(1); } if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); } }}>
-      <div className="gallery-dialog-content"><div className="gallery-toolbar"><span>{brand.toUpperCase()} / {period.toUpperCase()}</span><button type="button" onClick={() => dialog.current?.close()} aria-label="Close image viewer"><X size={23} /></button></div>
+    <dialog ref={dialog} className="gallery-dialog" aria-labelledby={captionId} onClose={() => setActiveIndex(null)} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }} onKeyDown={event => { if (event.key === "ArrowRight") { event.preventDefault(); step(locale === "ar" ? -1 : 1); } if (event.key === "ArrowLeft") { event.preventDefault(); step(locale === "ar" ? 1 : -1); } }}>
+      <div className="gallery-dialog-content"><div className="gallery-toolbar"><span>{brand.toUpperCase()} / {period.toUpperCase()}</span><button type="button" onClick={() => dialog.current?.close()} aria-label={t("Close image viewer")}><X size={23} /></button></div>
         <Image className="gallery-full-image" src={`${assetPath}/${selected.file}`} alt={selected.alt} width={1400} height={1750} sizes="(max-width: 800px) 95vw, 75vw" />
-        <div className="gallery-controls"><button type="button" onClick={() => step(-1)} aria-label="Previous design"><ArrowLeft size={22} /></button><p id={captionId} aria-live="polite">{selected.title}<small>{(activeIndex ?? 0) + 1} / {designs.length}</small></p><button type="button" onClick={() => step(1)} aria-label="Next design"><ArrowRight size={22} /></button></div>
+        <div className="gallery-controls"><button type="button" onClick={() => step(-1)} aria-label={t("Previous design")}><ArrowLeft size={22} /></button><p id={captionId} aria-live="polite">{selected.title}<small>{(activeIndex ?? 0) + 1} / {designs.length}</small></p><button type="button" onClick={() => step(1)} aria-label={t("Next design")}><ArrowRight size={22} /></button></div>
       </div>
     </dialog>
   </section>;

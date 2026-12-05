@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage, localize } from "@/i18n/Language";
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -50,7 +51,9 @@ const films: Film[] = [
   { id: "northern-turkey", title: "Northern Turkey — Travel Film", brand: "الشمال التركي", duration: "0:18", poster: "/portfolio/northern-turkey/poster.jpg", source: "/portfolio/northern-turkey/film.mp4", categories: ["creation", "editing"] },
 ];
 
-function VideoProject({ film, category }: { film: Film; category: VideoCategory }) {
+function VideoProject({ film: originalFilm, category }: { film: Film; category: VideoCategory }) {
+  const { t, locale } = useLanguage();
+  const film = localize(originalFilm, locale);
   const [expanded, setExpanded] = useState(false);
   const player = useRef<HTMLVideoElement>(null);
   const titleId = `${category}-${film.id}-title`;
@@ -69,12 +72,12 @@ function VideoProject({ film, category }: { film: Film; category: VideoCategory 
     <details className="cafe-project-details" onToggle={event => setExpanded(event.currentTarget.open)}>
       <summary className="cafe-project-summary">
         <div className="video-thumbnail"><Image src={poster} alt="" width={62} height={110} sizes="88px" /><span><Play size={16} fill="currentColor" /></span></div>
-        <div className="cafe-summary-copy"><span className="project-eyebrow">{videoCategoryLabels[category]} / {film.duration}</span><h3 id={titleId}>{film.title}</h3><p>{film.brand} · Portrait film</p></div>
-        <span className="cafe-summary-action"><span className="when-collapsed">Watch film</span><span className="when-expanded">Close film</span><ChevronDown size={21} /></span>
+        <div className="cafe-summary-copy"><span className="project-eyebrow">{t(videoCategoryLabels[category])} / {film.duration}</span><h3 id={titleId}>{film.title}</h3><p>{film.brand} {t("· Portrait film")}</p></div>
+        <span className="cafe-summary-action"><span className="when-collapsed">{t("Watch film")}</span><span className="when-expanded">{t("Close film")}</span><ChevronDown size={21} /></span>
       </summary>
-      <div className="video-project-player">{expanded && <video ref={player} controls playsInline preload="metadata" poster={poster} aria-label={`${film.title} video player`}>
+      <div className="video-project-player">{expanded && <video ref={player} controls playsInline preload="metadata" poster={poster} aria-label={`${locale === "ar" ? "مشغّل الفيديو:" : "Video player:"} ${film.title}`}>
         <source src={film.source} type="video/mp4" />
-        Your browser does not support video playback. <a href={film.source}>Open the video</a>.
+        {t("Your browser does not support video playback.")}<a href={film.source}>{t("Open the video")}</a>.
       </video>}</div>
     </details>
   </section>;

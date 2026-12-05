@@ -2,6 +2,18 @@
 
 AI design, AI video creation, video editing, and motion graphics, with a first-visit animated tour.
 
+## Languages
+
+Arabic is the default language, including the static HTML exported for GitHub Pages.
+The header language switch supports English and remembers the visitor's choice locally.
+Arabic translations live in `src/i18n/ar.json`; the shared provider controls language and text direction.
+Cairo is bundled locally for Arabic alongside League Spartan for English.
+
+## Browser checks
+
+Serve the static export on port 3017, then run `npx playwright test` (uses installed Chrome).
+Set `PORTFOLIO_TEST_URL` to check another preview or the deployed website.
+
 ## Local preview
 
 Run `npm ci`, then `npm run dev`.
