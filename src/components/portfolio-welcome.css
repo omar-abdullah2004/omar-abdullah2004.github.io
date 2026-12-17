@@ -1,5 +1,6 @@
 .portfolio-welcome {
-  --welcome-beat: 900ms;
+  --welcome-beat: 800ms;
+  --welcome-overlap: 120ms;
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -24,15 +25,16 @@
 .portfolio-welcome-words span {
   grid-area: 1 / 1;
   white-space: nowrap;
-  animation: portfolio-welcome-word var(--welcome-beat) ease both;
+  animation: portfolio-welcome-word calc(var(--welcome-beat) + var(--welcome-overlap)) ease-in-out both;
   animation-delay: calc(var(--welcome-index) * var(--welcome-beat));
 }
 
 .portfolio-welcome-words span:lang(ar) { font-family: var(--font-arabic), sans-serif; }
 
 @keyframes portfolio-welcome-word {
-  0%, 100% { opacity: 0; }
-  18%, 82% { opacity: 1; }
+  0% { opacity: 0; transform: translateY(8px); }
+  13.0435%, 86.9565% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-8px); }
 }
 
 @keyframes portfolio-welcome-reveal {

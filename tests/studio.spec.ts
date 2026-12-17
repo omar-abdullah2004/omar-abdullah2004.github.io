@@ -12,12 +12,21 @@ test("the welcome plays each of seven languages once at equal intervals", async 
     const animations = overlay.getAnimations({ subtree: true });
     for (const animation of animations) animation.pause();
 
-    return words.map((_, index) => {
-      for (const animation of animations) animation.currentTime = index * 900 + 450;
+    const settled = words.map((_, index) => {
+      for (const animation of animations) animation.currentTime = index * 800 + 400;
       return words.filter(word => Number(getComputedStyle(word).opacity) === 1).map(word => word.lang);
     });
+    const transitions = words.slice(1).map((_, index) => {
+      for (const animation of animations) animation.currentTime = (index + 1) * 800 + 60;
+      return words.filter(word => {
+        const opacity = Number(getComputedStyle(word).opacity);
+        return opacity > 0.4 && opacity < 0.6;
+      }).map(word => word.lang);
+    });
+    return { settled, transitions };
   });
-  expect(playback).toEqual([["ar"], ["en"], ["fr"], ["es"], ["de"], ["it"], ["pt"]]);
+  expect(playback.settled).toEqual([["ar"], ["en"], ["fr"], ["es"], ["de"], ["it"], ["pt"]]);
+  expect(playback.transitions).toEqual([["ar", "en"], ["en", "fr"], ["fr", "es"], ["es", "de"], ["de", "it"], ["it", "pt"]]);
 });
 
 test("the real portrait loads and visitors can pause the moving name", async ({ page }) => {
