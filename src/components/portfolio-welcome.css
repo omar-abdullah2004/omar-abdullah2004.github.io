@@ -1,6 +1,6 @@
 .portfolio-welcome {
-  --welcome-beat: 800ms;
-  --welcome-overlap: 120ms;
+  --welcome-beat: 600ms;
+  --welcome-overlap: 90ms;
   position: fixed;
   inset: 0;
   z-index: 100;

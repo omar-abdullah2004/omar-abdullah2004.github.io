@@ -13,11 +13,11 @@ test("the welcome plays each of seven languages once at equal intervals", async 
     for (const animation of animations) animation.pause();
 
     const settled = words.map((_, index) => {
-      for (const animation of animations) animation.currentTime = index * 800 + 400;
+      for (const animation of animations) animation.currentTime = index * 600 + 300;
       return words.filter(word => Number(getComputedStyle(word).opacity) === 1).map(word => word.lang);
     });
     const transitions = words.slice(1).map((_, index) => {
-      for (const animation of animations) animation.currentTime = (index + 1) * 800 + 60;
+      for (const animation of animations) animation.currentTime = (index + 1) * 600 + 45;
       return words.filter(word => {
         const opacity = Number(getComputedStyle(word).opacity);
         return opacity > 0.4 && opacity < 0.6;
