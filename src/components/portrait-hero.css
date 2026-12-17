@@ -6,7 +6,7 @@
 .portrait-top,.portrait-bottom{inset-inline:0;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .portrait-top{top:24px;color:#c5cce1;font-size:11px;letter-spacing:.055em}
 .portrait-top>span:first-child,.portrait-scroll{display:flex;align-items:center;gap:10px}
-.portrait-dot,.portrait-curtain i{width:6px;height:6px;display:inline-block;border-radius:50%;background:#c2cdff;flex:none}
+.portrait-dot{width:6px;height:6px;display:inline-block;border-radius:50%;background:#c2cdff;flex:none}
 .portrait-role{inset-inline-end:clamp(22px,5vw,90px);top:42%;display:flex;align-items:center;gap:11px;border:1px solid #c3cbeb43;border-radius:100px;padding:10px 14px;background:#0b0e19d9;color:#dce3fb;font-size:12px}
 .portrait-copy{inset-inline-start:clamp(22px,5vw,90px);top:32%;max-width:min(24%,260px)}
 .portfolio .portrait-copy p{font-size:clamp(22px,2.25vw,34px);line-height:1.16;margin:0 0 10px;font-weight:550}.portrait-copy>span{font-size:14px;color:#c5cce1;line-height:1.65}
@@ -23,15 +23,11 @@
 .portfolio a.portrait-cta:hover{background:#d7e0ff}.portfolio a.portrait-scroll{font-size:13px;color:#dde2f2;min-height:44px}
 .portrait-pause{display:grid;place-items:center;color:#edf0ff;background:#11172a;border:1px solid #b7c6fe65;border-radius:50%;width:44px;height:44px;flex:none;cursor:pointer}
 .portfolio .portrait-stage :is(a,button):focus-visible{outline:2px solid #d0dcff;outline-offset:4px}
-.portrait-curtain{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#101426;color:#fff;pointer-events:none;animation:portrait-curtain-up 1.05s cubic-bezier(.7,0,.24,1) both}
-.portrait-curtain>span{display:flex;align-items:center;gap:12px;font-size:clamp(26px,5vw,60px)}
-.portrait-stage:focus-within .portrait-curtain{display:none}
 html[lang=ar] .portrait-run>span,html[lang=ar] .portrait-static-name{font-family:var(--font-arabic),sans-serif;letter-spacing:0}
 html[lang=ar] .portfolio .portrait-copy p{line-height:1.45}
-@keyframes portrait-curtain-up{0%,17%{clip-path:ellipse(120% 100% at 50% 0%)}100%{clip-path:ellipse(75% 0% at 50% 0%);visibility:hidden}}
 @keyframes portrait-arrive{from{transform:translateY(42px) scale(1.035);opacity:.1}to{transform:none;opacity:1}}
 @keyframes portrait-word-arrive{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes portrait-marquee-travel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:850px){.portrait-role{font-size:10px;padding:7px 10px}.portrait-role svg{width:15px}.portrait-copy>span{font-size:12px}}
 @media(max-width:700px){.portfolio .portrait-stage{min-height:clamp(510px,144vw,650px)}.portrait-image img{width:105%;height:auto;top:8%;object-fit:cover}.portrait-stage::after{inset:38% 0 0;background:linear-gradient(transparent,#080a12 82%)}.portrait-top{top:17px;font-size:9px}.portrait-role{top:auto;bottom:17%;inset-inline-end:17px}.portrait-copy{top:auto;bottom:17%;inset-inline-start:17px;max-width:55%}.portfolio .portrait-copy p{font-size:20px;margin:0}.portrait-copy>span{display:none}.portrait-marquee{bottom:26%}.portrait-run>span{font-size:clamp(58px,15vw,94px)}.portrait-bottom{bottom:14px}.portfolio .portrait-bottom .hero-actions{gap:11px;flex-wrap:nowrap}.portfolio a.portrait-cta{font-size:12px;padding:9px 12px}.portfolio a.portrait-scroll{font-size:11px;gap:4px}}
-@media(prefers-reduced-motion:reduce){.portrait-curtain,.portrait-track,.portrait-pause{display:none!important}.portrait-static-name{display:block;text-align:center;padding-inline:12px;font:550 clamp(42px,9vw,145px)/1.35 var(--font-league-spartan),sans-serif}.portrait-image img{translate:none}}
+@media(prefers-reduced-motion:reduce){.portrait-track,.portrait-pause{display:none!important}.portrait-static-name{display:block;text-align:center;padding-inline:12px;font:550 clamp(42px,9vw,145px)/1.35 var(--font-league-spartan),sans-serif}.portrait-image img{translate:none}}

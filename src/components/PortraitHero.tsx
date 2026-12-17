@@ -9,14 +9,8 @@ import "./portrait-hero.css";
 export function PortraitHero() {
   const { t, locale } = useLanguage();
   const [paused, setPaused] = useState(false);
-  const [intro, setIntro] = useState(true);
   const stage = useRef<HTMLElement>(null);
   const name = locale === "ar" ? "عمر عبدالله" : "Omar Abdullah";
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIntro(false), 1450);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const scene = stage.current;
@@ -53,6 +47,5 @@ export function PortraitHero() {
       <div className="hero-actions"><a href="#portfolio" className="button portrait-cta">{t("Explore my portfolio")}<ArrowUpRight size={17} aria-hidden="true" /></a><a href="#stories-title" className="portrait-scroll">{t("Selected work")}<ArrowDown size={15} aria-hidden="true" /></a></div>
       <button className="portrait-pause" type="button" aria-pressed={paused} aria-label={t("Pause name animation")} onClick={() => setPaused(value => !value)}>{paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}</button>
     </div>
-    {intro && <div className="portrait-curtain" aria-hidden="true" onAnimationEnd={() => setIntro(false)}><span><i />{t("Hello.")}</span></div>}
   </section>;
 }

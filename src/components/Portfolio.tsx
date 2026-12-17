@@ -12,6 +12,7 @@ import "./bilingual.css";
 import { StudioEffects, SelectedStories, ContactCharacter, CategoryCover } from "./StudioExperience";
 import "./studio.css";
 import { PortraitHero } from "./PortraitHero";
+import { PortfolioWelcome } from "./PortfolioWelcome";
 
 const sourceNotes = [
   { type: "MACHINE LEARNING", name: "Signal over noise.", text: "An SMS classification system that turns incoming messages into clear decisions.", steps: ["MESSAGE", "CLASSIFY", "SIGNAL"], detail: "Compared multiple machine learning models and connected the classifier to a desktop interface for real-time predictions. The recorded SVM result was 84% accuracy.", art: "signal" },
@@ -88,6 +89,7 @@ export function Portfolio() {
   }
   const categories = Array.from(new Set(data.skills.map(s => s.category)));
   return <main className="portfolio" id="top" onClick={followInternalLink}>
+    <PortfolioWelcome />
     <StudioEffects activeTab={activeTab} />
     <header className="site-header wrap">
       <a className="wordmark" href="#home" aria-label={t("Omar home")}>{t("omar")}<span>✳</span></a>
