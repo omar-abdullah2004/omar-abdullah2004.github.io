@@ -2,6 +2,24 @@ import { test, expect } from "@playwright/test";
 
 const url = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3017";
 
+test("the welcome plays each of seven languages once at equal intervals", async ({ page }) => {
+  // Restoring English during hydration used to reorder the running greeting animations.
+  await page.addInitScript(() => localStorage.setItem("omar-language", "en"));
+  await page.goto(url, { waitUntil: "domcontentloaded" });
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  const playback = await page.locator(".portfolio-welcome").evaluate(overlay => {
+    const words = [...overlay.querySelectorAll<HTMLSpanElement>(".portfolio-welcome-words span")];
+    const animations = overlay.getAnimations({ subtree: true });
+    for (const animation of animations) animation.pause();
+
+    return words.map((_, index) => {
+      for (const animation of animations) animation.currentTime = index * 900 + 450;
+      return words.filter(word => Number(getComputedStyle(word).opacity) === 1).map(word => word.lang);
+    });
+  });
+  expect(playback).toEqual([["ar"], ["en"], ["fr"], ["es"], ["de"], ["it"], ["pt"]]);
+});
+
 test("the real portrait loads and visitors can pause the moving name", async ({ page }) => {
   await page.goto(url);
   await expect(page.locator(".portrait-image img")).toHaveJSProperty("naturalWidth", 1080);

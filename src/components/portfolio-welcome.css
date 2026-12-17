@@ -1,4 +1,5 @@
 .portfolio-welcome {
+  --welcome-beat: 900ms;
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -8,30 +9,30 @@
   background: radial-gradient(ellipse at 50% 70%, #171f3b, #090e1c 75%);
   color: #f6f7ff;
   pointer-events: none;
-  animation: portfolio-welcome-reveal 1.25s 3.8s cubic-bezier(.76, 0, .24, 1) both;
+  animation: portfolio-welcome-reveal 1.25s cubic-bezier(.76, 0, .24, 1) both;
+  animation-delay: calc(var(--welcome-count) * var(--welcome-beat));
 }
 
 .portfolio-welcome-words {
   display: grid;
   place-items: center;
   text-align: center;
-  font: 500 clamp(40px, 10vw, 148px) / 1.4 var(--font-league-spartan), sans-serif;
+  font: 500 clamp(30px, 10vw, 148px) / 1.4 var(--font-league-spartan), sans-serif;
+  word-spacing: .12em;
 }
 
 .portfolio-welcome-words span {
   grid-area: 1 / 1;
-  animation: portfolio-welcome-word 1s ease both;
+  white-space: nowrap;
+  animation: portfolio-welcome-word var(--welcome-beat) ease both;
+  animation-delay: calc(var(--welcome-index) * var(--welcome-beat));
 }
 
 .portfolio-welcome-words span:lang(ar) { font-family: var(--font-arabic), sans-serif; }
-.portfolio-welcome-words span:nth-child(2) { animation-delay: 1s; }
-.portfolio-welcome-words span:nth-child(3) { animation-delay: 2s; }
-.portfolio-welcome-words span:nth-child(4) { animation-delay: 3s; }
 
 @keyframes portfolio-welcome-word {
-  0% { opacity: 0; transform: translateY(8px); }
-  18%, 78% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-6px); }
+  0%, 100% { opacity: 0; }
+  18%, 82% { opacity: 1; }
 }
 
 @keyframes portfolio-welcome-reveal {

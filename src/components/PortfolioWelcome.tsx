@@ -1,16 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useLanguage } from "@/i18n/Language";
+import { useEffect, useState, type CSSProperties } from "react";
 import "./portfolio-welcome.css";
 
-const arabic = { language: "ar", text: "أهلاً وسهلاً" };
-const english = { language: "en", text: "Welcome" };
-const french = { language: "fr", text: "Bienvenue" };
-const spanish = { language: "es", text: "Bienvenidos" };
+const greetings = [
+  { language: "ar", text: "أهلاً وسهلاً" },
+  { language: "en", text: "Welcome" },
+  { language: "fr", text: "Bienvenue" },
+  { language: "es", text: "Bienvenidos" },
+  { language: "de", text: "Willkommen" },
+  { language: "it", text: "Benvenuti" },
+  { language: "pt", text: "Bem-vindos" },
+] as const;
 
 export function PortfolioWelcome() {
-  const { locale } = useLanguage();
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -30,16 +33,21 @@ export function PortfolioWelcome() {
   }, [visible]);
 
   if (!visible) return null;
-  const greetings = locale === "ar"
-    ? [arabic, english, french, spanish]
-    : [english, arabic, french, spanish];
-
   return (
-    <div className="portfolio-welcome" aria-hidden="true" onAnimationEnd={event => {
-      if (event.target === event.currentTarget) setVisible(false);
-    }}>
+    <div
+      className="portfolio-welcome"
+      aria-hidden="true"
+      style={{ "--welcome-count": greetings.length } as CSSProperties}
+      onAnimationEnd={event => {
+        if (event.target === event.currentTarget) setVisible(false);
+      }}
+    >
       <div className="portfolio-welcome-words">
-        {greetings.map(({ language, text }) => <span key={language} lang={language} dir="auto">{text}</span>)}
+        {greetings.map(({ language, text }, index) => (
+          <span key={language} lang={language} dir="auto" style={{ "--welcome-index": index } as CSSProperties}>
+            {text}
+          </span>
+        ))}
       </div>
     </div>
   );
