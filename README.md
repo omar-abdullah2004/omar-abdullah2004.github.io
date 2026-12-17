@@ -1,6 +1,6 @@
 # Omar — Creative Portfolio
 
-AI design, AI video creation, video editing, and motion graphics, with a first-visit animated tour.
+AI design, AI video creation, video editing, and motion graphics, with an optional animated tour.
 
 ## Languages
 
@@ -16,7 +16,7 @@ Set `PORTFOLIO_TEST_URL` to check another preview or the deployed website.
 
 ## Studio interactions
 
-The home screen features a CSS orbital sculpture, selected project stories, and direct links into the corresponding collections. `StudioExperience.tsx` owns progressive scroll reveals, restrained pointer interactions, and the character scenes; `studio.css` contains the shared visual direction.
+The home screen opens with Omar’s real portrait, a curved greeting reveal and a moving name that visitors can pause. The hero respects reduced-motion preferences. Selected project stories link directly into their collections. `StudioExperience.tsx` handles scroll reveals, pointer interactions and the character scenes.
 
 Film previews are muted, requested only after a desktop hover, and paused when leaving or closing a category. Touch visitors open the full player directly. Reduced-motion preferences disable ambient animation, pointer transforms, and preview autoplay.
 

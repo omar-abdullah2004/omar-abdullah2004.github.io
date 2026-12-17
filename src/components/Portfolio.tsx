@@ -9,8 +9,9 @@ import { VideoProjects } from "./VideoProjects";
 import { WelcomeTour } from "./WelcomeTour";
 import "./responsive.css";
 import "./bilingual.css";
-import { StudioEffects, OrbitScene, SelectedStories, ContactCharacter, CategoryCover } from "./StudioExperience";
+import { StudioEffects, SelectedStories, ContactCharacter, CategoryCover } from "./StudioExperience";
 import "./studio.css";
+import { PortraitHero } from "./PortraitHero";
 
 const sourceNotes = [
   { type: "MACHINE LEARNING", name: "Signal over noise.", text: "An SMS classification system that turns incoming messages into clear decisions.", steps: ["MESSAGE", "CLASSIFY", "SIGNAL"], detail: "Compared multiple machine learning models and connected the classifier to a desktop interface for real-time predictions. The recorded SVM result was 84% accuracy.", art: "signal" },
@@ -96,10 +97,7 @@ export function Portfolio() {
       <div className="header-tools"><LanguageSwitch /><span className="header-note">{t("DESIGN · FILM · AI")}</span><WelcomeTour navigate={selectTab} activeTab={activeTab} /></div>
     </header>
     <div id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabIndex={0} hidden={activeTab !== "home"}>
-    <section className="hero wrap" aria-labelledby="hero-title"><div className="hero-topline"><span><i className="status-dot" /> {t("AI DESIGNER · AI VIDEO MAKER · VIDEO EDITOR")}</span><span>{t("PORTFOLIO —")}{new Date().getFullYear()}</span></div>
-      <div className="hero-layout"><div className="hero-copy"><div className="hero-kicker"><span className="kicker-line" />{t("INDEPENDENT CREATIVE / AMMAN, JORDAN")}</div><h1 id="hero-title"><span className="hero-title-line"><span>{t("Intelligence.")}</span></span><span className="hero-title-line"><span>{t("Imagination.")}</span></span><span className="hero-title-line"><em>{t("Real impact.")}</em></span></h1><p>{t("I’m Omar — an AI designer, AI video maker, and video editor. I bring ideas to life through visuals, motion, and creative technology.")}</p><div className="hero-actions"><a href="#portfolio" className="button button-dark">{t("Explore my portfolio")}<ArrowUpRight size={19} /></a><a href="#about" className="text-link">{t("A little about me")}<ArrowDown size={16} /></a></div></div>
-        <OrbitScene /></div>
-      <div className="hero-bottom"><span>{t("ENGINEERING MEETS EXPRESSION")}</span><span>{t("BUILT WITH CURIOSITY")}<Plus size={13} /></span></div></section>
+    <PortraitHero />
     <div className="discipline-strip"><div className="wrap"><span>{t("AI design")}</span><b>✳</b><span>{t("AI video creation")}</span><b>✳</b><span>{t("Video editing")}</span><b>✳</b><span>{t("Creative production")}</span></div></div>
     <SelectedStories onOpen={openFeaturedProject} />
     </div>

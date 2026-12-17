@@ -10,7 +10,7 @@ test("Arabic default, translated galleries and tour, persistent English switch",
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("tab", { name: "الرئيسية", exact: true })).toBeVisible();
-  await expect(page.locator("h1")).toContainText("أثر حقيقي.");
+  await expect(page.locator("h1")).toContainText("عمر عبدالله");
   await page.getByRole("tab", { name: "معرض الأعمال", exact: true }).click();
   await page.locator(".creative-category-summary").first().click();
   await page.locator(".cafe-project-summary").first().click();
@@ -62,6 +62,7 @@ for (const width of [360, 768, 1440]) {
 test("Arabic character tour remains usable on a small phone through every step", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto(url);
+  await page.getByRole("button", { name: "إعادة جولة الموقع" }).click();
   await expect(page.locator(".welcome-tour")).toBeVisible();
   for (let step = 0; step < 7; step++) {
     await expect(page.locator(".tour-progress")).toHaveAttribute("aria-label", `الخطوة ${step + 1} من 7`);

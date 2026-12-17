@@ -1,6 +1,16 @@
 import { test, expect } from "@playwright/test";
 
 const url = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3017";
+
+test("the real portrait loads and visitors can pause the moving name", async ({ page }) => {
+  await page.goto(url);
+  await expect(page.locator(".portrait-image img")).toHaveJSProperty("naturalWidth", 1080);
+  const toggle = page.locator(".portrait-pause");
+  await toggle.click();
+  await expect(page.locator(".portrait-track")).toHaveCSS("animation-play-state", "paused");
+  await toggle.click();
+  await expect(page.locator(".portrait-track")).toHaveCSS("animation-play-state", "running");
+});
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("omar-portfolio-tour-v1", "done"));
 });
@@ -49,7 +59,7 @@ test("desktop previews are silent and pause when the pointer leaves", async ({ p
 test("reduced-motion visitors get readable content and no autoplay previews", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(url);
-  expect(await page.locator(".orbit-globe").evaluate(element => getComputedStyle(element).animationName)).toBe("none");
+  expect(await page.locator(".portrait-track").evaluate(element => getComputedStyle(element).display)).toBe("none");
   await page.locator(".featured-card").first().hover();
   await expect(page.locator(".featured-card video").first()).not.toHaveAttribute("src", /mp4/);
   await expect(page.locator(".featured-card").first()).toHaveCSS("opacity", "1");
