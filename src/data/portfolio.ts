@@ -58,10 +58,10 @@ export const portfolioData = {
   ],
   projects: [
     {
-      title: "SMS Spam Detection Chatbot",
-      description: "Built and compared multiple ML models, achieving up to 84% accuracy (SVM); developed a real-time spam classification system with a GUI.",
-      tech: ["Python", "scikit-learn", "TensorFlow", "XGBoost", "Tkinter"],
-      link: "#",
+      title: "SMS Spam Shield",
+      description: "An interactive prototype that classifies English text messages and flags inputs outside the model’s coverage as inconclusive.",
+      tech: ["Python", "scikit-learn", "TF-IDF", "Logistic Regression", "Flask"],
+      link: "https://omar-abdullah2004.github.io/sms-spam-shield/",
     },
     {
       title: "AI-Driven Lung Cancer Risk Detection",

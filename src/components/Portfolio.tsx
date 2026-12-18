@@ -1,6 +1,7 @@
 "use client";
 import { useLanguage, localize, LanguageSwitch } from "@/i18n/Language";
 import { useCallback, useEffect, useState, type MouseEvent, type KeyboardEvent } from "react";
+import Image from "next/image";
 import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, Plus, Cpu, Workflow, Sparkles, Palette, Film, Clapperboard, Layers } from "lucide-react";
 import { portfolioData as sourceData } from "@/data/portfolio";
 import "./portfolio.css";
@@ -15,16 +16,28 @@ import { PortraitHero } from "./PortraitHero";
 import { PortfolioWelcome } from "./PortfolioWelcome";
 
 const sourceNotes = [
-  { type: "MACHINE LEARNING", name: "Signal over noise.", text: "An SMS classification system that turns incoming messages into clear decisions.", steps: ["MESSAGE", "CLASSIFY", "SIGNAL"], detail: "Compared multiple machine learning models and connected the classifier to a desktop interface for real-time predictions. The recorded SVM result was 84% accuracy.", art: "signal" },
+  {
+    type: "MACHINE LEARNING",
+    name: sourceData.projects[0].title,
+    text: sourceData.projects[0].description,
+    steps: ["MESSAGE", "CLASSIFY", "RESULT"],
+    detail: "Built a bilingual web interface and a Windows app around a saved Logistic Regression model. The live demo analyzes messages on your device. Arabic and unsupported inputs return an inconclusive result.",
+    art: "signal",
+    source: "https://github.com/omar-abdullah2004/sms-spam-shield",
+  },
   { type: "APPLIED AI", name: "Intelligence with purpose.", text: "Exploring accessible lung cancer risk screening through a connected system.", steps: ["SENSOR", "MODEL", "MOBILE"], detail: "A project connecting a portable detection system with a mobile app over Bluetooth, using Random Forest and SVM models to explore risk screening.", art: "health" },
   { type: "GENERATIVE AI", name: "From idea to expression.", text: "An automated caption workflow built for the pace of content creation.", steps: ["BRIEF", "GENERATE", "DELIVER"], detail: "Built a web interface and an LLM-powered caption generation workflow with webhook integration for automated content delivery.", art: "creative" },
   { type: "AI AUTOMATION", name: "Better together.", text: "Multiple models. Conditional routing. A more considered creative output.", steps: ["INPUT", "ROUTE", "REFINE"], detail: "Designed a multi-model pipeline in n8n to compare and refine model outputs. Conditional routing connects the input to the appropriate generation path.", art: "flow" },
 ];
 function SystemArt({ kind }: { kind: string }) {
   const { t } = useLanguage();
+  if (kind === "signal") {
+    return <div className="system-art project-preview">
+      <Image src="/portfolio/sms-spam-shield.jpg" alt={t("SMS Spam Shield showing the spam result popup")} fill sizes="(max-width: 700px) 94vw, (max-width: 970px) 48vw, 42vw" />
+    </div>;
+  }
   return <div className={`system-art ${kind}`} aria-hidden="true"><div className="art-grid" />
-    {kind === "signal" ? <div className="signal-bars">{Array.from({ length: 29 }, (_, i) => <i key={i} style={{ height: `${18 + ((i * 37 + 19) % 90)}px` }} />)}</div>
-      : kind === "health" ? <div className="radar"><i /><i /><i /><span>+</span><b /></div>
+    {kind === "health" ? <div className="radar"><i /><i /><i /><span>+</span><b /></div>
       : kind === "creative" ? <div className="type-art"><span>{t("Ideas,")}</span><em>{t("amplified.")}</em><small>{t("HUMAN DIRECTION × ARTIFICIAL INTELLIGENCE")}</small></div>
       : <div className="flow-art"><span>01</span><i /><div><b>{t("MODEL A")}</b><b>{t("MODEL B")}</b></div><i /><span>↗</span></div>}
     <span className="art-label">{t("SYSTEM CONCEPT /")}{kind.toUpperCase()}</span></div>;
@@ -105,7 +118,30 @@ export function Portfolio() {
     </div>
     <div id="panel-work" role="tabpanel" aria-labelledby="tab-work" tabIndex={0} hidden={activeTab !== "work"}>
     <section id="projects" className="work-section wrap section-space"><div className="section-label"><span>{t("01 / SELECTED WORK")}</span><span>{t("IDEAS BUILT INTO SYSTEMS")}</span></div><div className="section-heading"><h2>{t("Curiosity,")}<br /><em>{t("put to work.")}</em></h2><p>{t("A selection of projects at the intersection of intelligent systems, practical tools, and creative possibility.")}</p></div>
-      <div className="project-grid">{data.projects.map((project, i) => { const note = notes[i]; return <article className="project" key={project.title}><SystemArt kind={note.art} /><div className="project-content"><div className="project-meta"><span>{note.type}</span><span>0{i + 1}</span></div><h3>{note.name}</h3><p className="project-subtitle">{project.title}</p><p>{note.text}</p><div className="tech-tags">{project.tech.map(t => <span key={t}>{t}</span>)}</div><details><summary>{t("Inside the project")}<Plus size={17} /></summary><div className="project-detail"><p>{note.detail}</p><div className="project-steps">{note.steps.map((s, j) => <span key={s}>{j > 0 && <ArrowUpRight size={12} />}{s}</span>)}</div></div></details></div></article>; })}</div></section>
+      <div className="project-grid">{data.projects.map((project, i) => {
+        const note = notes[i];
+        return <article className="project" key={project.title}>
+          <SystemArt kind={note.art} />
+          <div className="project-content">
+            <div className="project-meta"><span>{note.type}</span><span>0{i + 1}</span></div>
+            <h3>{note.name}</h3>
+            {note.name !== project.title && <p className="project-subtitle">{project.title}</p>}
+            <p>{note.text}</p>
+            <div className="tech-tags">{project.tech.map(tech => <span key={tech}>{tech}</span>)}</div>
+            {note.source && <div className="project-links">
+              <a className="text-link" href={project.link} target="_blank" rel="noopener noreferrer">{t("Try the demo")}<ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a className="text-link" href={note.source} target="_blank" rel="noopener noreferrer">{t("View source code")}<Github size={15} aria-hidden="true" /></a>
+            </div>}
+            <details>
+              <summary>{t("Inside the project")}<Plus size={17} /></summary>
+              <div className="project-detail">
+                <p>{note.detail}</p>
+                <div className="project-steps">{note.steps.map((step, j) => <span key={step}>{j > 0 && <ArrowUpRight size={12} />}{step}</span>)}</div>
+              </div>
+            </details>
+          </div>
+        </article>;
+      })}</div></section>
     </div>
     <div id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabIndex={0} hidden={activeTab !== "about"}>
     <section className="about-section" id="about"><div className="wrap section-space"><div className="section-label"><span>{t("02 / THE PERSON BEHIND THE WORK")}</span><span>{t("LOGIC + INSTINCT")}</span></div><div className="about-layout"><div><h2>{t("Technical mind.")}<br /><em>{t("Creative instinct.")}</em></h2><div className="monogram" aria-hidden="true">{t("o")}<span>{t("m.")}</span><small>{t("ALWAYS CURIOUS. ALWAYS BUILDING.")}</small></div></div><div className="about-copy"><p className="large-copy">{t("I like the space where engineering and imagination meet.")}</p><p>{t("I’m an AI designer, AI video maker, and video editor, currently working at Mundo Media as AI Production Manager & AI Designer. I create AI visuals and videos, edit moving images, and bring creative ideas into production.")}</p><p>{t("My background in machine learning, data science, and automation supports the creative work I do today. I combine technical understanding with design, storytelling, and a curiosity for what AI can make possible.")}</p><div className="practice-list"><div><Cpu size={21} /><span><b>{t("Intelligent systems")}</b><small>{t("Models, data, and practical applications.")}</small></span></div><div><Workflow size={21} /><span><b>{t("Connected workflows")}</b><small>{t("Less repetition. More room for good work.")}</small></span></div><div><Sparkles size={21} /><span><b>{t("AI design, video & editing")}</b><small>{t("Visual ideas, moving stories, and the final cut.")}</small></span></div></div><a className="text-link" href={data.socials.linkedin} target="_blank" rel="noopener noreferrer">{t("More about my background")}<ArrowUpRight size={18} /></a></div></div><div className="skills-grid">{categories.map(category => <div key={category}><h3>{category}</h3><p>{data.skills.filter(s => s.category === category).map(s => s.name).join(" / ")}</p></div>)}</div></div></section>
