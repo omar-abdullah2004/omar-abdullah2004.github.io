@@ -16,7 +16,7 @@ const cairo = localFont({
 
 export const metadata: Metadata = {
   title: "عمر عبدالله | تصميم وفيديو بالذكاء الاصطناعي ومونتاج",
-  description: "أعمال عمر عبدالله في التصميم والفيديو بالذكاء الاصطناعي والمونتاج والموشن جرافيك. Omar Abdullah — AI design, video production and editing in Amman, Jordan.",
+  description: "أعمال عمر عبدالله في التصميم والفيديو بالذكاء الاصطناعي والمونتاج والموشن جرافيك في أبوظبي، الإمارات العربية المتحدة. Omar Abdullah — AI design, video production and editing in Abu Dhabi, UAE.",
 };
 
 export default function RootLayout({
