@@ -81,7 +81,7 @@ html[lang=ar] .portrait-location strong { line-height: 1.2; }
 .portrait-copy > span { font-size: 14px; color: #c5cce1; line-height: 1.65; }
 .portrait-marquee { bottom: 10%; inset-inline: 0; overflow: hidden; pointer-events: none; animation: portrait-word-arrive .95s .65s both; }
 .portrait-track, .portrait-run, .portrait-run > span { display: flex; align-items: center; width: max-content; }
-.portrait-track { animation: portrait-marquee-travel 4.2s .65s cubic-bezier(.18,.66,.2,1) both; }
+.portrait-track { animation: portrait-marquee-travel 50s linear infinite; }
 .portrait-run > span { white-space: nowrap; gap: .29em; padding-inline: .14em; font: 500 clamp(84px, 13.6vw, 200px)/1.18 var(--font-league-spartan), sans-serif; letter-spacing: -.065em; }
 .portrait-star { font-size: .43em; color: #c2cdff; letter-spacing: 0; }
 .portrait-static-name { display: none; }
@@ -98,7 +98,7 @@ html[lang=ar] .portfolio .portrait-copy p { line-height: 1.45; }
 }
 @keyframes portrait-marquee-travel {
   from { transform: translateX(0); }
-  to { transform: translateX(-7%); }
+  to { transform: translateX(-50%); }
 }
 @keyframes portrait-location-arrive {
   from { opacity: 0; transform: translateX(calc(var(--screen-edge-direction) * 100%)); }
