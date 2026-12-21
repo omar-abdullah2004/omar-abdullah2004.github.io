@@ -1,5 +1,6 @@
 .portfolio .portrait-stage {
   --portrait-drift: 0px;
+  --portrait-name-size: clamp(84px, 13.6vw, 200px);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -38,7 +39,7 @@
 .portrait-location {
   --screen-edge-direction: 1;
   inset-inline-end: 0;
-  top: 40%;
+  top: min(34%, calc(90% - 1.18 * var(--portrait-name-size) - clamp(90px, 10vw, 155px)));
   margin: 0;
   max-inline-size: 32%;
   display: grid;
@@ -82,7 +83,7 @@ html[lang=ar] .portrait-location strong { line-height: 1.2; }
 .portrait-marquee { bottom: 10%; inset-inline: 0; overflow: hidden; pointer-events: none; animation: portrait-word-arrive .95s .65s both; }
 .portrait-track, .portrait-run, .portrait-run > span { display: flex; align-items: center; width: max-content; }
 .portrait-track { animation: portrait-marquee-travel 50s linear infinite; }
-.portrait-run > span { white-space: nowrap; gap: .29em; padding-inline: .14em; font: 500 clamp(84px, 13.6vw, 200px)/1.18 var(--font-league-spartan), sans-serif; letter-spacing: -.065em; }
+.portrait-run > span { white-space: nowrap; gap: .29em; padding-inline: .14em; font: 500 var(--portrait-name-size)/1.18 var(--font-league-spartan), sans-serif; letter-spacing: -.065em; }
 .portrait-star { font-size: .43em; color: #c2cdff; letter-spacing: 0; }
 .portrait-static-name { display: none; }
 html[lang=ar] .portrait-run > span,
@@ -108,17 +109,16 @@ html[lang=ar] .portfolio .portrait-copy p { line-height: 1.45; }
   .portrait-copy > span { font-size: 12px; }
 }
 @media (max-width: 700px) {
-  .portfolio .portrait-stage { min-height: clamp(510px, 144vw, 650px); }
+  .portfolio .portrait-stage { --portrait-name-size: clamp(58px, 15vw, 94px); min-height: clamp(510px, 144vw, 650px); }
   .portrait-image img { width: 105%; height: auto; top: 8%; object-fit: cover; }
   .portrait-stage::after { inset: 38% 0 0; background: linear-gradient(transparent, #080a12 82%); }
-  .portrait-location { top: auto; bottom: 9%; max-inline-size: 49%; }
+  .portrait-location { top: auto; bottom: 6%; max-inline-size: 49%; }
   .portrait-location strong { font-size: clamp(23px, 6.9vw, 41px); }
   .portrait-location small { font-size: clamp(10px, 3vw, 14px); }
   .portrait-copy { top: auto; bottom: 9%; inset-inline-start: 17px; max-width: 43%; }
   .portfolio .portrait-copy p { font-size: 20px; margin: 0; }
   .portrait-copy > span { display: none; }
   .portrait-marquee { bottom: 24%; }
-  .portrait-run > span { font-size: clamp(58px, 15vw, 94px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .portrait-track { display: none; }
