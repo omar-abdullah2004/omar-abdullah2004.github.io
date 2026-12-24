@@ -8,7 +8,7 @@ import "./welcome-tour.css";
 
 type Destination = "home" | "about" | "work" | "portfolio" | "talk";
 const sourceSteps: { tab: Destination; target: string; title: string; copy: string; open?: "category" | "project" }[] = [
-  { tab: "home", target: ".hero-actions", title: "Hey, I’m Omar!", copy: "Welcome to my creative space. Let me show you where to find my designs, films, and the stories behind them." },
+  { tab: "home", target: ".portrait-stage", title: "Hey, I’m Omar!", copy: "Welcome to my creative space. Let me show you where to find my designs, films, and the stories behind them." },
   { tab: "about", target: ".about-copy .large-copy", title: "Meet the person behind the work.", copy: "About is where you’ll find my creative approach, skills, and experience in AI production." },
   { tab: "work", target: ".project-grid .project-content", title: "A little curiosity. A lot of making.", copy: "My Work explores my technical side. Open “Inside the project” to see how each idea comes together." },
   { tab: "portfolio", target: ".creative-category-summary", title: "Your next stop: the portfolio.", copy: "Choose AI Design, AI Video Creation, Video Editing, or Motion Graphics Videos. Each category expands when you click it." },

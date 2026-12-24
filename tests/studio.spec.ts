@@ -29,14 +29,15 @@ test("the welcome plays each of seven languages once at equal intervals", async 
   expect(playback.transitions).toEqual([["ar", "en"], ["en", "fr"], ["fr", "es"], ["es", "de"], ["de", "it"], ["it", "pt"]]);
 });
 
-test("the real portrait loads and visitors can pause the moving name", async ({ page }) => {
+test("the real portrait loads and the moving name stops for reduced-motion visitors", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(url);
-  await expect(page.locator(".portrait-image img")).toHaveJSProperty("naturalWidth", 1080);
-  const toggle = page.locator(".portrait-pause");
-  await toggle.click();
-  await expect(page.locator(".portrait-track")).toHaveCSS("animation-play-state", "paused");
-  await toggle.click();
-  await expect(page.locator(".portrait-track")).toHaveCSS("animation-play-state", "running");
+  const portrait = page.locator(".portrait-image img");
+  await expect(portrait).toHaveAttribute("src", /omar-abdullah\.webp/);
+  await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".portrait-track")).toBeHidden();
+  await expect(page.locator(".portrait-static-name")).toBeVisible();
+  await expect(page.locator(".portrait-static-name")).toHaveText("عمر عبدالله");
 });
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("omar-portfolio-tour-v1", "done"));
