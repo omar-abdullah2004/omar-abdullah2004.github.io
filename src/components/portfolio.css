@@ -75,3 +75,10 @@
 .project-links { display: flex; flex-wrap: wrap; gap: 11px 24px; margin: 0 0 20px; }
 .project-links .text-link { min-height: 40px; font-weight: 650; color: var(--accent); }
 .project-links .text-link:hover { color: var(--ink); }
+.project-resources { margin-top: 24px; border-top: 1px solid var(--line); }
+.project-resource { display: grid; grid-template-columns: 22px minmax(0, 1fr) 18px; gap: 14px; align-items: start; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.project-resource h4 { margin: 0; font-size: 17px; line-height: 1.5; font-weight: 650; }
+.project-resource p { margin: 8px 0; font-size: 14px; line-height: 1.7; }
+.project-resource span { font-size: 12px; }
+.project-resource > svg { margin-top: 4px; }
+.project-resource:hover h4 { text-decoration: underline; text-underline-offset: 4px; }

@@ -2,7 +2,7 @@
 import { useLanguage, localize, LanguageSwitch } from "@/i18n/Language";
 import { useCallback, useEffect, useState, type MouseEvent, type KeyboardEvent } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ArrowDown, Github, Linkedin, Mail, Plus, Cpu, Workflow, Sparkles, Palette, Film, Clapperboard, Layers } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Download, FileText, Github, Linkedin, Mail, Plus, Cpu, Workflow, Sparkles, Palette, Film, Clapperboard, Layers } from "lucide-react";
 import { portfolioData as sourceData } from "@/data/portfolio";
 import "./portfolio.css";
 import { CreativeGallery } from "./CreativeGallery";
@@ -21,9 +21,25 @@ const sourceNotes = [
     name: sourceData.projects[0].title,
     text: sourceData.projects[0].description,
     steps: ["MESSAGE", "CLASSIFY", "RESULT"],
-    detail: "Built a bilingual web interface and a Windows app around a saved Logistic Regression model. The live demo analyzes messages on your device. Arabic and unsupported inputs return an inconclusive result.",
+    detail: "Built a bilingual web interface and a Windows app around a saved Logistic Regression model. The live demo analyzes English messages on your device and returns Spam, Likely legitimate, or Inconclusive. Arabic and unsupported inputs return Inconclusive. Browser and Python outputs matched across 220 synthetic test messages. Measuring prediction quality requires an independently labelled test set.",
     art: "signal",
     source: "https://github.com/omar-abdullah2004/sms-spam-shield",
+    resources: [
+      {
+        title: "SMS Spam Shield — Project Presentation",
+        description: "A visual walkthrough of text preprocessing, TF-IDF, Logistic Regression, the interactive interface, and verification across 220 synthetic messages.",
+        format: "PPTX · 9 slides",
+        file: "/portfolio/sms-spam-shield/project-presentation.pptx",
+        action: "Download the SMS Spam Shield presentation",
+      },
+      {
+        title: "SMS Spam Shield — Project Report",
+        description: "A concise bilingual report covering the project's purpose, implementation, verification results, limitations, and next steps.",
+        format: "DOCX · 2 pages",
+        file: "/portfolio/sms-spam-shield/project-report.docx",
+        action: "Download the SMS Spam Shield report",
+      },
+    ],
   },
   { type: "APPLIED AI", name: "Intelligence with purpose.", text: "Exploring accessible lung cancer risk screening through a connected system.", steps: ["SENSOR", "MODEL", "MOBILE"], detail: "A project connecting a portable detection system with a mobile app over Bluetooth, using Random Forest and SVM models to explore risk screening.", art: "health" },
   { type: "GENERATIVE AI", name: "From idea to expression.", text: "An automated caption workflow built for the pace of content creation.", steps: ["BRIEF", "GENERATE", "DELIVER"], detail: "Built a web interface and an LLM-powered caption generation workflow with webhook integration for automated content delivery.", art: "creative" },
@@ -137,6 +153,13 @@ export function Portfolio() {
               <div className="project-detail">
                 <p>{note.detail}</p>
                 <div className="project-steps">{note.steps.map((step, j) => <span key={step}>{j > 0 && <ArrowUpRight size={12} />}{step}</span>)}</div>
+                {note.resources && <div className="project-resources">
+                  {note.resources.map(resource => <a className="project-resource" key={resource.file} href={resource.file} download aria-label={resource.action}>
+                    <FileText size={22} aria-hidden="true" />
+                    <div><h4>{resource.title}</h4><p>{resource.description}</p><span>{resource.format}</span></div>
+                    <Download size={18} aria-hidden="true" />
+                  </a>)}
+                </div>}
               </div>
             </details>
           </div>
