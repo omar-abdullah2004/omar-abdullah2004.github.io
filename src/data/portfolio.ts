@@ -70,9 +70,9 @@ export const portfolioData = {
       link: "#",
     },
     {
-      title: "AI Caption Generator (UGC)",
-      description: "Built an end-to-end AI-powered system that generates tailored captions with a web interface and automated content delivery pipeline.",
-      tech: ["LLM API", "JavaScript", "HTML/CSS", "Webhook"],
+      title: "Caption Engine",
+      description: "A local AI caption studio for posts, carousels and videos, with multilingual output and reviewed email delivery.",
+      tech: ["React", "Express", "n8n", "Gemini API", "SQLite", "Gmail"],
       link: "#",
     },
     {

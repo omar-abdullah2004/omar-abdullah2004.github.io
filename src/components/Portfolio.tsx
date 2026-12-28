@@ -42,11 +42,14 @@ const sourceNotes = [
     ],
   },
   { type: "APPLIED AI", name: "Intelligence with purpose.", text: "Exploring accessible lung cancer risk screening through a connected system.", steps: ["SENSOR", "MODEL", "MOBILE"], detail: "A project connecting a portable detection system with a mobile app over Bluetooth, using Random Forest and SVM models to explore risk screening.", art: "health" },
-  { type: "GENERATIVE AI", name: "From idea to expression.", text: "An automated caption workflow built for the pace of content creation.", steps: ["BRIEF", "GENERATE", "DELIVER"], detail: "Built a web interface and an LLM-powered caption generation workflow with webhook integration for automated content delivery.", art: "creative" },
+  {"type": "GENERATIVE AI", "name": "Caption Engine", "text": "A local AI caption studio for posts, carousels and videos, with multilingual output and reviewed email delivery.", "steps": ["CONTENT", "GENERATE", "EMAIL"], "detail": "Built a React interface connected to Express, SQLite and n8n. Gemini analyzes a post, an ordered carousel or a video and returns four caption options in English, Arabic or both. A separate review step lets the user choose a recipient and send one caption with the original content through Gmail. Verified with 16 automated tests and live carousel and video generation. The application runs locally with a 10 MB combined upload limit; this page presents the case study and documentation.", "art": "caption", "resources": [{"title": "Caption Engine — Project Presentation", "description": "A nine-slide walkthrough of content formats, caption generation, reviewed email delivery, architecture and verification.", "format": "PPTX · 9 slides", "file": "/portfolio/caption-engine/project-presentation.pptx", "action": "Download the Caption Engine presentation"}, {"title": "Caption Engine — Project Report", "description": "A concise bilingual report covering the workflow, implementation, verification results, limitations and next steps.", "format": "DOCX · 2 pages", "file": "/portfolio/caption-engine/project-report.docx", "action": "Download the Caption Engine report"}]},
   { type: "AI AUTOMATION", name: "Better together.", text: "Multiple models. Conditional routing. A more considered creative output.", steps: ["INPUT", "ROUTE", "REFINE"], detail: "Designed a multi-model pipeline in n8n to compare and refine model outputs. Conditional routing connects the input to the appropriate generation path.", art: "flow" },
 ];
 function SystemArt({ kind }: { kind: string }) {
   const { t } = useLanguage();
+  if (kind === "caption") {
+    return <div className="system-art project-preview"><Image src="/portfolio/caption-engine/preview.jpg" alt={t("Caption Engine showing video input and four Arabic caption options")} fill sizes="(max-width: 700px) 94vw, (max-width: 970px) 48vw, 42vw" /></div>;
+  }
   if (kind === "signal") {
     return <div className="system-art project-preview">
       <Image src="/portfolio/sms-spam-shield.jpg" alt={t("SMS Spam Shield showing the spam result popup")} fill sizes="(max-width: 700px) 94vw, (max-width: 970px) 48vw, 42vw" />
