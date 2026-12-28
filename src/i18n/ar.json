@@ -396,5 +396,7 @@
   "A nine-slide walkthrough of content formats, caption generation, reviewed email delivery, architecture and verification.": "عرض من تسع شرائح يشرح أنواع المحتوى وتوليد الكابشن ومراجعة الإرسال والبنية التقنية والتحقق.",
   "A concise bilingual report covering the workflow, implementation, verification results, limitations and next steps.": "تقرير مختصر باللغتين يشرح مسار العمل والتنفيذ ونتائج التحقق والقيود والخطوات القادمة.",
   "Download the Caption Engine presentation": "تنزيل العرض التقديمي لمشروع Caption Engine",
-  "Download the Caption Engine report": "تنزيل تقرير مشروع Caption Engine"
+  "Download the Caption Engine report": "تنزيل تقرير مشروع Caption Engine",
+  "View source code on GitHub": "عرض الكود المصدري على GitHub",
+  "Explore the code, n8n workflows, setup guide and project documents on GitHub. Runs locally; no public demo yet.": "تصفّح الكود ومسارات n8n ودليل التشغيل ووثائق المشروع على GitHub. يعمل التطبيق محليًا؛ لا تتوفر نسخة تجريبية عامة حاليًا."
 }

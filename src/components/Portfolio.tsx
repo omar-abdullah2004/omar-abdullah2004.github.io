@@ -149,8 +149,9 @@ export function Portfolio() {
             <div className="tech-tags">{project.tech.map(tech => <span key={tech}>{tech}</span>)}</div>
             {note.source && <div className="project-links">
               {project.link !== "#" && <a className="text-link" href={project.link} target="_blank" rel="noopener noreferrer">{t("Try the demo")}<ArrowUpRight size={15} aria-hidden="true" /></a>}
-              <a className="text-link" href={note.source} target="_blank" rel="noopener noreferrer">{t("View source code")}<Github size={15} aria-hidden="true" /></a>
+              <a className="text-link" href={note.source} target="_blank" rel="noopener noreferrer">{t(note.art === "caption" ? "View source code on GitHub" : "View source code")}<Github size={15} aria-hidden="true" /></a>
             </div>}
+            {note.art === "caption" && <p className="project-subtitle">{t("Explore the code, n8n workflows, setup guide and project documents on GitHub. Runs locally; no public demo yet.")}</p>}
             <details>
               <summary>{t("Inside the project")}<Plus size={17} /></summary>
               <div className="project-detail">
